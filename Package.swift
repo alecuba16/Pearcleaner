@@ -228,6 +228,11 @@ let package = Package(
             ]
         ),
         .testTarget(
+            name: "SpaceLensCoverageTests",
+            dependencies: ["SpaceLensCoverage"],
+            path: "TestsPackages/SpaceLensCoverage/Tests"
+        ),
+        .testTarget(
             name: "GitCleanupCoverageTests",
             dependencies: ["GitCleanupCoverage"],
             path: "TestsPackages/GitCleanupCoverage/Tests"

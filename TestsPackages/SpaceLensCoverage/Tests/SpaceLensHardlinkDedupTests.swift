@@ -118,3 +118,46 @@ struct SpaceLensHardlinkDedupTests {
         #expect(walked.children.isEmpty)
     }
 }
+// Tooltip second line lives on the model so both charts and the harness share
+// one implementation. Nodes are constructed directly: these paths depend only
+// on stored state, not on the filesystem.
+
+@Suite struct SpaceLensTooltipDetailTests {
+    private func node(size: Int64, isProtected: Bool = false,
+                      accessError: String? = nil) -> SpaceLensNode {
+        SpaceLensNode(url: URL(fileURLWithPath: "/tmp/peartile"),
+                      size: size, isProtected: isProtected, accessError: accessError)
+    }
+
+    @Test func accessErrorBeatsEverything() {
+        #expect(node(size: 100, isProtected: true, accessError: "Access denied")
+            .tooltipDetail() == "Access denied")
+    }
+
+    @Test func plainSizeFormatsBytes() {
+        #expect(node(size: 4096).tooltipDetail() == formatBytes(4096))
+    }
+
+    @Test func protectedZeroSizeDropsTheNumber() {
+        #expect(node(size: 0, isProtected: true)
+            .tooltipDetail() == String(localized: "System protected"))
+    }
+
+    @Test func protectedSizedKeepsNumberAndFlag() {
+        let detail = node(size: 4096, isProtected: true).tooltipDetail()
+        #expect(detail == formatBytes(4096) + " \u{00b7} " + String(localized: "System protected"))
+    }
+}
+
+@Suite struct ByteFormatTests {
+    // The formatter is locale aware, so pin behavior instead of exact strings:
+    // zero renders words, a KB value renders without unit for a plain number.
+    @Test func formatBytesMatchesByteCountFormatter() {
+        let formatter = ByteCountFormatter()
+        formatter.allowedUnits = [.useAll]
+        formatter.countStyle = .file
+        #expect(formatBytes(0) == formatter.string(fromByteCount: 0))
+        #expect(formatBytes(1024) == formatter.string(fromByteCount: 1024))
+        #expect(formatBytes(5_000_000_000) == formatter.string(fromByteCount: 5_000_000_000))
+    }
+}
