@@ -142,9 +142,7 @@ struct SpaceLensSunburstView: View {
                 .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
                 .lineLimit(1)
-            Text(node.accessError != nil
-                 ? String(localized: "Access denied")
-                 : (node.isProtected ? String(localized: "System protected") : formatBytes(node.size)))
+            Text(SpaceLensLayout.tooltipDetail(node: node))
                 .font(.system(size: 10))
                 .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
         }

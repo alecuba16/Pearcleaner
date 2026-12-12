@@ -9,6 +9,19 @@ import SwiftUI
 // full tree stays untouched in the model.
 enum SpaceLensLayout {
 
+    // Both charts share the same tooltip second line. Protected tiles are measured
+    // like any other, so the size stays visible and the protected flag rides along;
+    // only a zero-size root (pre-walk) or an access error replaces the number.
+    static func tooltipDetail(node: SpaceLensNode) -> String {
+        if let accessError = node.accessError { return accessError }
+        if node.isProtected {
+            return node.size == 0
+                ? String(localized: "System protected")
+                : formatBytes(node.size) + " \u{00b7} " + String(localized: "System protected")
+        }
+        return formatBytes(node.size)
+    }
+
     // Nodes below the top 12 children per parent are rolled into one "Other" node,
     // otherwise full-disk scans produce thousands of unreadable slivers.
     static let aggregationLimit = 12
