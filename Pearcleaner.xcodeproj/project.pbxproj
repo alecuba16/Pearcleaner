@@ -67,6 +67,7 @@
 		C7AA00012E71000100A1B2C3 /* UsageScoreEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7AA00002E71000100A1B2C3 /* UsageScoreEngine.swift */; };
 		C7AA00022E71000200A1B2C3 /* PearcleanerPreferencesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7AA00032E71000300A1B2C3 /* PearcleanerPreferencesStore.swift */; };
 		C7F539382AF60865007DF1B2 /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7F539372AF60865007DF1B2 /* Utilities.swift */; };
+		C7BF0FMT2F1C0A1000000001 /* ByteFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7BF0FMT2F1C0A1000000002 /* ByteFormat.swift */; };
 		C7F8436B2CBF066F00E3E30A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C7F8436A2CBF066F00E3E30A /* Localizable.xcstrings */; };
 /* End PBXBuildFile section */
 
@@ -190,6 +191,7 @@
 		C7AA00002E71000100A1B2C3 /* UsageScoreEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageScoreEngine.swift; sourceTree = "<group>"; };
 		C7AA00032E71000300A1B2C3 /* PearcleanerPreferencesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PearcleanerPreferencesStore.swift; sourceTree = "<group>"; };
 		C7F539372AF60865007DF1B2 /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
+		C7BF0FMT2F1C0A1000000002 /* ByteFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteFormat.swift; sourceTree = "<group>"; };
 		C7F8436A2CBF066F00E3E30A /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -319,6 +321,7 @@
 				C75AED0F2EC259C800824CCD /* UndoHistoryManager.swift */,
 				C72FDCB82D6D088A00DE7D56 /* UndoManager.swift */,
 				C7F539372AF60865007DF1B2 /* Utilities.swift */,
+				C7BF0FMT2F1C0A1000000002 /* ByteFormat.swift */,
 				C7DD000ADE00000100000001 /* DevEnvProcess.swift */,
 				C7DD000ADE00000100000008 /* DevEnvModels.swift */,
 				C7DD0000ADE00000200000003 /* VMContainerInventory.swift */,
@@ -747,6 +750,7 @@
 				C77B90182AF19382009CC655 /* AppCommands.swift in Sources */,
 				C74FDC632BCD833D00B8960F /* Conditions.swift in Sources */,
 				C7F539382AF60865007DF1B2 /* Utilities.swift in Sources */,
+				C7BF0FMT2F1C0A1000000001 /* ByteFormat.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
