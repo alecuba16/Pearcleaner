@@ -83,6 +83,26 @@ struct SpaceLensHardlinkDedupTests {
         #expect(walked.hasAccessErrors())
     }
 
+    @Test func nestedDeniedFolderDoesNotBlockAncestor() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        // The locked folder sits one level down: marking the readable, fully
+        // measured "outer" ancestor would block its drilldown, so the walk must
+        // leave it untouched and only skip the denied subtree.
+        let deniedDir = dir.appendingPathComponent("outer/locked")
+        try FileManager.default.createDirectory(at: deniedDir, withIntermediateDirectories: true)
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: deniedDir.path)
+        defer {
+            try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: deniedDir.path)
+        }
+
+        let walked = await SpaceLensScanner.walkDirectory(url: dir, skipFirmlinks: false, maxDepth: 1)
+        let outer = try #require(walked.children.first { $0.name == "outer" })
+        #expect(outer.accessError == nil)
+        #expect(!walked.hasAccessErrors())
+    }
+
     @Test func symlinkContributesNothing() async throws {
         let dir = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: dir) }

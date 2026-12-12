@@ -405,7 +405,10 @@ actor SpaceLensScanner {
                 guard fileURL.path.hasPrefix(parentPath + "/") else { continue }
                 let rel = String(fileURL.path.dropFirst(parentPath.count + 1))
                 let components = rel.split(separator: "/", omittingEmptySubsequences: true)
-                if let childName = components.first.map(String.init) {
+                // Only a direct child's denial marks the tile. A denied folder deeper
+                // down would pin the error on a readable, fully measured ancestor and
+                // block its drilldown, so those keep the pre-change invisible behavior.
+                if components.count == 1, let childName = components.first.map(String.init) {
                     deniedChildNames.insert(childName)
                 }
             }
