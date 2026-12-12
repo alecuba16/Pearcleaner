@@ -385,68 +385,87 @@ actor SpaceLensScanner {
         var deniedChildNames: Set<String> = []
         var itemCount = 0
         var lastPublish = ContinuousClock.now
+        // The pooled loop body cannot await, so it hands the periodic yield and progress
+        // publish out through these two flags instead of holding the suspension points
+        var needsYield = false
+        var pendingProgress: SpaceLensNode?
 
         while let item = enumerator.nextObject() {
             if Task.isCancelled { break }
-            itemCount += 1
-            guard let fileURL = item as? URL else { continue }
-            if skipFirmlinks && isFirmlinkPath(fileURL.path) { continue }
-            guard let values = try? fileURL.resourceValues(forKeys: Set(keys)) else { continue }
-            if values.isSymbolicLink == true { continue }
+            // The enumerator leaks autoreleased URL/resource-value objects per item;
+            // pool each iteration so a whole-disk walk does not hold them all in memory.
+            // The loop body only mutates the reference-type accumulators (ChildTree)
+            // and value accumulators below, which all outlive the pool by design.
+            autoreleasepool {
+                itemCount += 1
+                guard let fileURL = item as? URL else { return }
+                if skipFirmlinks && isFirmlinkPath(fileURL.path) { return }
+                guard let values = try? fileURL.resourceValues(forKeys: Set(keys)) else { return }
+                if values.isSymbolicLink == true { return }
 
-            let allocated = Int64(values.totalFileAllocatedSize ?? values.fileAllocatedSize ?? 0)
-            var counted = allocated
-            if values.isDirectory != true, let fileID = values.fileResourceIdentifier as? Data {
-                if !seenFileIDs.insert(fileID).inserted { counted = 0 }
-            }
-            subtreeSize += counted
+                let allocated = Int64(values.totalFileAllocatedSize ?? values.fileAllocatedSize ?? 0)
+                var counted = allocated
+                if values.isDirectory != true, let fileID = values.fileResourceIdentifier as? Data {
+                    if !seenFileIDs.insert(fileID).inserted { counted = 0 }
+                }
+                subtreeSize += counted
 
-            if values.isDirectory == true, values.isReadable == false {
-                guard fileURL.path.hasPrefix(parentPath + "/") else { continue }
+                if values.isDirectory == true, values.isReadable == false {
+                    guard fileURL.path.hasPrefix(parentPath + "/") else { return }
+                    let rel = String(fileURL.path.dropFirst(parentPath.count + 1))
+                    let components = rel.split(separator: "/", omittingEmptySubsequences: true)
+                    // Only a direct child's denial marks the tile. A denied folder deeper
+                    // down would pin the error on a readable, fully measured ancestor and
+                    // block its drilldown, so those keep the pre-change invisible behavior.
+                    if components.count == 1, let childName = components.first.map(String.init) {
+                        deniedChildNames.insert(childName)
+                    }
+                }
+
+                if values.isDirectory == true, values.isPackage == true {
+                    packagePaths.insert(fileURL.path)
+                }
+
+                guard fileURL.path.hasPrefix(parentPath + "/") else { return }
                 let rel = String(fileURL.path.dropFirst(parentPath.count + 1))
+                guard !rel.isEmpty else { return }
                 let components = rel.split(separator: "/", omittingEmptySubsequences: true)
-                // Only a direct child's denial marks the tile. A denied folder deeper
-                // down would pin the error on a readable, fully measured ancestor and
-                // block its drilldown, so those keep the pre-change invisible behavior.
-                if components.count == 1, let childName = components.first.map(String.init) {
-                    deniedChildNames.insert(childName)
+                guard let childName = components.first.map(String.init) else { return }
+                let tree: ChildTree
+                if let existing = childTrees[childName] {
+                    tree = existing
+                } else {
+                    tree = ChildTree(key: childName, parentPath: parentPath)
+                    childTrees[childName] = tree
+                }
+                tree.add(components: components, size: counted, maxDepth: maxDepth,
+                         packageRoots: packagePaths)
+
+                if onProgress != nil, itemCount % 500 == 0,
+                   ContinuousClock.now - lastPublish >= .seconds(1) {
+                    lastPublish = ContinuousClock.now
+                    var partial = node
+                    partial.size = subtreeSize
+                    // Package walks (maxDepth 0) stay atomic mid-scan too, or "Contents"
+                    // flashes as a tile until the walk completes
+                    if maxDepth >= 1 {
+                        partial.children = childTrees.values.map { $0.snapshot() }.sorted { $0.size > $1.size }
+                    }
+                    pendingProgress = partial
+                }
+
+                if itemCount % 500 == 0 {
+                    needsYield = true
                 }
             }
 
-            if values.isDirectory == true, values.isPackage == true {
-                packagePaths.insert(fileURL.path)
-            }
-
-            guard fileURL.path.hasPrefix(parentPath + "/") else { continue }
-            let rel = String(fileURL.path.dropFirst(parentPath.count + 1))
-            guard !rel.isEmpty else { continue }
-            let components = rel.split(separator: "/", omittingEmptySubsequences: true)
-            guard let childName = components.first.map(String.init) else { continue }
-            let tree: ChildTree
-            if let existing = childTrees[childName] {
-                tree = existing
-            } else {
-                tree = ChildTree(key: childName, parentPath: parentPath)
-                childTrees[childName] = tree
-            }
-            tree.add(components: components, size: counted, maxDepth: maxDepth,
-                     packageRoots: packagePaths)
-
-            if let onProgress = onProgress, itemCount % 500 == 0,
-               ContinuousClock.now - lastPublish >= .seconds(1) {
-                lastPublish = ContinuousClock.now
-                var partial = node
-                partial.size = subtreeSize
-                // Package walks (maxDepth 0) stay atomic mid-scan too, or "Contents"
-                // flashes as a tile until the walk completes
-                if maxDepth >= 1 {
-                    partial.children = childTrees.values.map { $0.snapshot() }.sorted { $0.size > $1.size }
-                }
-                await onProgress(partial)
-            }
-
-            if itemCount % 500 == 0 {
+            if needsYield {
+                needsYield = false
                 await Task.yield()
+            }
+            if let partial = pendingProgress {
+                pendingProgress = nil
+                await onProgress?(partial)
             }
         }
 

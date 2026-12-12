@@ -351,33 +351,27 @@ func getSortedApps(paths: [String], useStreaming: Bool = false) -> [AppInfo] {
 
 // Get directory path for darwin cache and temp directories
 func darwinCT() -> (String, String) {
-    let command = "echo $(getconf DARWIN_USER_CACHE_DIR) $(getconf DARWIN_USER_TEMP_DIR)"
-//    let command = "echo $(realpath $(getconf DARWIN_USER_CACHE_DIR)) $(realpath $(getconf DARWIN_USER_TEMP_DIR))"
-    let process = Process()
-    process.launchPath = "/bin/bash"
-    process.arguments = ["-c", command]
+    func confstrPath(_ name: Int32) -> String? {
+        var size = confstr(name, nil, 0)
+        guard size > 0 else { return nil }
+        while true {
+            var buffer = [CChar](repeating: 0, count: size)
+            let needed = confstr(name, &buffer, size)
+            if needed == 0 { return nil }
+            // confstr returns the full size needed; grow and retry if the buffer was too small
+            if needed <= size { return String(cString: buffer) }
+            size = needed
+        }
+    }
 
-    let pipe = Pipe()
-    process.standardOutput = pipe
-    process.launch()
-
-    let data = pipe.fileHandleForReading.readDataToEndOfFile()
     guard
-        let output = String(data: data, encoding: .utf8)?.trimmingCharacters(
-            in: .whitespacesAndNewlines)
+        let cacheDir = confstrPath(_CS_DARWIN_USER_CACHE_DIR),
+        let tempDir = confstrPath(_CS_DARWIN_USER_TEMP_DIR)
     else {
         printOS("Could not get DARWIN_USER_CACHE_DIR or DARWIN_USER_TEMP_DIR")
         return ("", "")
     }
-
-    let paths = output.split(separator: " ").map(String.init)
-    guard paths.count >= 2 else {
-        printOS("Could not parse DARWIN_USER_CACHE_DIR or DARWIN_USER_TEMP_DIR")
-        return ("", "")
-    }
-    return (
-        paths[0].trimmingCharacters(in: .whitespaces), paths[1].trimmingCharacters(in: .whitespaces)
-    )
+    return (cacheDir, tempDir)
 }
 
 func listAppSupportDirectories() -> [String] {
@@ -798,13 +792,20 @@ func pruneLanguages(in appBundlePath: String, showAlert: Bool = false) async thr
 
 // FinderExtension Sequoia Fix
 func manageFinderPlugin(install: Bool) {
-    let task = Process()
-    task.launchPath = "/usr/bin/pluginkit"
-
-    task.arguments = ["-e", "\(install ? "use" : "ignore")", "-i", "com.alienator88.Pearcleaner.FinderOpen"]
-
-    task.launch()
-    task.waitUntilExit()
+    // Fire-and-forget: pluginkit can take a second and must never block the main thread.
+    // pluginkit is idempotent, so overlapping invocations from a fast double toggle are safe.
+    DispatchQueue.global(qos: .utility).async {
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "/usr/bin/pluginkit")
+        task.arguments = ["-e", "\(install ? "use" : "ignore")", "-i", "com.alienator88.Pearcleaner.FinderOpen"]
+        do {
+            try task.run()
+        } catch {
+            printOS("pluginkit failed to launch: \(error.localizedDescription)")
+            return
+        }
+        task.waitUntilExit()
+    }
 }
 
 // Brew cleanup

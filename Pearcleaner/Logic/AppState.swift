@@ -309,8 +309,7 @@ class AppState: ObservableObject {
         let purgeableSpace = max(0, finderTotalAvailable - realAvailableSpace)
         let realUsedSpace = Int64(total) - finderTotalAvailable
         let name = displayName ?? resource.volumeName ?? url.lastPathComponent
-        let icon = NSWorkspace.shared.icon(forFile: url.path)
-        icon.size = NSSize(width: 32, height: 32)
+        let icon = IconCache.shared.icon(forPath: url.path, size: 32)
 
         // Debug prints
         //        print("=== Volume: \(name) ===")

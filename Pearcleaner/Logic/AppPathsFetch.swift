@@ -897,14 +897,14 @@ class AppPathFinder {
 
             if FileManager.default.fileExists(atPath: contentsPath.path, isDirectory: &isDirectory) && isDirectory.boolValue {
                 // It's a real app bundle, get the app icon
-                return getIconForFileOrFolderNS(atPath: path)
+                return IconCache.shared.icon(forPath: path.path)
             } else {
                 // It's just a folder that ends with .app, get the folder icon
                 return NSWorkspace.shared.icon(for: .folder)
             }
         } else {
             // For all other files/folders, use the standard function
-            return getIconForFileOrFolderNS(atPath: path)
+            return IconCache.shared.icon(forPath: path.path)
         }
     }
 }

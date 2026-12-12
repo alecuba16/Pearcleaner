@@ -727,7 +727,7 @@ struct ZombieView: View {
     }
 
     private func getFileIcon(for url: URL) -> NSImage? {
-        return NSWorkspace.shared.icon(forFile: url.path)
+        return IconCache.shared.icon(forPath: url.path)
     }
 
     // Helper function to toggle category expansion
