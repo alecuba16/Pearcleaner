@@ -33,6 +33,12 @@ class GlobalConsoleManager: ObservableObject {
     /// Console height (synchronized across all views)
     @MainActor @Published var consoleHeight: Double = 200
 
+    /// Bytes of console text tolerated before an append trims the buffer back
+    /// to `appendTrimLines`. Counting lines on every append would cost O(n) per
+    /// line, so trimming is driven by size and amortizes over many appends.
+    private static let appendTrimThreshold = 64 * 1024
+    private static let appendTrimLines = 300
+
     private init() {}
 
     /// Append text to console output with optional source tag
@@ -54,6 +60,12 @@ class GlobalConsoleManager: ObservableObject {
         }
 
         consoleOutput += taggedText
+
+        // Long brew sessions append thousands of lines while the console is
+        // open; without this the buffer only shrinks when the console is hidden.
+        if consoleOutput.utf8.count > Self.appendTrimThreshold {
+            trimOutput(toLines: Self.appendTrimLines)
+        }
     }
 
     /// Clear all console output
