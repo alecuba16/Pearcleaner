@@ -1341,130 +1341,6 @@
         }
       }
     },
-    "%lld levels": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld Ebenen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld levels"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld niveles"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld niveaux"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld level"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld livelli"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld レベル"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 레벨"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld poziomów"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld níveis"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld níveis"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld уровней"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld úrovní"
-          }
-        },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ravni"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld seviye"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld рівнів"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld cấp"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 層"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 层"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 層"
-          }
-        }
-      }
-    },
     "%lld loaded": {
       "localizations": {
         "de": {
@@ -2541,130 +2417,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 插件%@"
-          }
-        }
-      }
-    },
-    "%lld queued": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld in der Warteschlange"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld queued"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld en cola"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld en file"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld dalam antrean"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld in coda"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 件待機中"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld개 대기 중"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld w kolejce"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld na fila"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld na fila"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld в очереди"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld vo fronte"
-          }
-        },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld v čakalni vrsti"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld sırada"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld у черзі"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld đang chờ"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 個排隊中"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 个排队中"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld 個排隊中"
           }
         }
       }
@@ -5103,6 +4855,12 @@
             "value": "액세스가 거부되었습니다"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toegang geweigerd"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -5121,6 +4879,12 @@
             "value": "Acesso negado"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acces refuzat"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -5137,6 +4901,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dostop zavrnjen"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åtkomst nekad"
           }
         },
         "tr": {
@@ -12715,6 +12485,12 @@
             "value": "다시 요청"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opnieuw vragen"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -12733,6 +12509,12 @@
             "value": "Perguntar Novamente"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Întreabă din nou"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -12749,6 +12531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Znova vprašaj"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fråga igen"
           }
         },
         "tr": {
@@ -12839,6 +12627,12 @@
             "value": "세션당 한 번 관리자 비밀번호를 요청한 후 전체 읽기 권한으로 다시 스캔합니다."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vraagt één keer per sessie om je beheerderswachtwoord en scant daarna opnieuw met volledige leestoegang."
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -12857,6 +12651,12 @@
             "value": "Pede a sua palavra-passe de administrador uma vez por sessão e depois rescania com acesso total de leitura."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solicită parola de administrator o dată pe sesiune, apoi rescanează cu acces complet la citire."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -12873,6 +12673,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enkrat na sejo zahteva skrbniško geslo, nato ponovno pregleje s polnim dostopom za branje."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ber om ditt administratörslösenord en gång per session och skannar sedan igen med fullständig läsåtkomst."
           }
         },
         "tr": {
@@ -15450,6 +15256,12 @@
             "value": "취소"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuleren"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -15468,6 +15280,12 @@
             "value": "Cancelar"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulare"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -15484,6 +15302,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prekliči"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt"
           }
         },
         "tr": {
@@ -16636,6 +16460,12 @@
             "value": "레벨을 %lld(으)로 변경하고 다시 스캔할까요?"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveaus wijzigen naar %lld en opnieuw scannen?"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -16654,6 +16484,12 @@
             "value": "Alterar níveis para %lld e analisar novamente?"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schimbați nivelurile în %lld și rescanați?"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -16670,6 +16506,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spremeni ravni na %lld in znova optično preberi?"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändra nivåer till %lld och skanna igen?"
           }
         },
         "tr": {
@@ -17357,6 +17199,12 @@
             "value": "폴더 선택"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies map"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -17375,6 +17223,12 @@
             "value": "Escolher Pasta"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege dosarul"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -17391,6 +17245,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Izberi mapo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj mapp"
           }
         },
         "tr": {
@@ -17841,6 +17701,12 @@
             "value": "측정할 폴더 선택"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een map om te meten"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -17859,6 +17725,12 @@
             "value": "Escolha uma pasta para analisar"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege un dosar de măsurat"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -17875,6 +17747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Izberite mapo za merjenje"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj en mapp att mäta"
           }
         },
         "tr": {
@@ -18562,6 +18440,12 @@
             "value": "지우기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wissen"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -18580,6 +18464,12 @@
             "value": "Limpar"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -18596,6 +18486,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Počisti"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rensa"
           }
         },
         "tr": {
@@ -21906,6 +21802,12 @@
             "value": "경로 복사"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer pad"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -21924,6 +21826,12 @@
             "value": "Copiar Caminho"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază calea"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -21940,6 +21848,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopiraj pot"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera sökväg"
           }
         },
         "tr": {
@@ -22266,6 +22180,12 @@
             "value": "휴지통으로 이동할 수 없습니다"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kon niet naar de Prullenmand worden verplaatst"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -22284,6 +22204,12 @@
             "value": "Não foi possível mover para o Lixo"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu s-a putut muta în Coșul de gunoi"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -22300,6 +22226,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ni bilo mogoče premakniti v Koš"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunde inte flyttas till Papperskorgen"
           }
         },
         "tr": {
@@ -34982,6 +34914,12 @@
             "value": "Finder가 항목을 이동할 수 없습니다."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder kon het item niet verplaatsen."
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -35000,6 +34938,12 @@
             "value": "O Finder não conseguiu mover o item."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder nu a putut muta elementul."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -35016,6 +34960,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finder ni mogel premakniti predmeta."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder kunde inte flytta objektet."
           }
         },
         "tr": {
@@ -36307,6 +36257,12 @@
             "value": "지금까지 %@ 찾음"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tot nu toe %@ gevonden"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -36325,6 +36281,12 @@
             "value": "Encontrados %@ até agora"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S-au găsit %@ până acum"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -36341,6 +36303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Doslej najdeno %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hittills hittat %@"
           }
         },
         "tr": {
@@ -36909,6 +36877,12 @@
             "value": "전체 디스크"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volledige schijf"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -36927,6 +36901,12 @@
             "value": "Disco Completo"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Întregul disc"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -36943,6 +36923,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Celoten disk"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hela disken"
           }
         },
         "tr": {
@@ -38225,6 +38211,12 @@
             "value": "뒤로 가기 (Backspace)"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ga terug (Terugtoets)"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -38243,6 +38235,12 @@
             "value": "Voltar (Atrás)"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înapoi (Backspace)"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -38259,6 +38257,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nazaj (vračalka)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gå tillbaka (Backsteg)"
           }
         },
         "tr": {
@@ -38349,6 +38353,12 @@
             "value": "계속하려면 Pearcleaner에 전체 디스크 접근 권한을 부여하세요. 다시 요청은 재확인 후 스캔을 재개합니다."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ge Pearcleaner volledige schijftoegang om door te gaan. Opnieuw vragen controleert opnieuw en zet de scan voort."
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -38367,6 +38377,12 @@
             "value": "Conceda Acesso Total ao Disco ao Pearcleaner para continuar. Perguntar Novamente verifica e retoma a análise."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acordă Pearcleaner acces complet la disc pentru a continua. Întreabă din nou verifică din nou și reia scanarea."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -38383,6 +38399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Za nadaljevanje omogočite Pearcleanerju poln dostop do diska. Znova vprašaj preveri in nadaljuje optično branje."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ge Pearcleaner fullständig diskåtkomst för att fortsätta. Fråga igen kontrollerar igen och återupptar skanningen."
           }
         },
         "tr": {
@@ -43551,6 +43573,12 @@
             "value": "휴지통을 비울 때까지 남아 있습니다."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het blijft in de Prullenmand staan tot je deze leegt."
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -43569,6 +43597,12 @@
             "value": "Fica no Lixo até o esvaziar."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rămâne în Coșul de gunoi până îl golești."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -43585,6 +43619,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "V Košu ostane, dokler ga ne izpraznite."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den ligger kvar i Papperskorgen tills du tömmer den."
           }
         },
         "tr": {
@@ -45105,6 +45145,12 @@
             "value": "레벨 %lld / %lld"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau %lld van %lld"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -45123,6 +45169,12 @@
             "value": "Nível %lld de %lld"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivelul %lld din %lld"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -45139,6 +45191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Raven %lld od %lld"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivå %lld av %lld"
           }
         },
         "tr": {
@@ -45353,6 +45411,12 @@
             "value": "레벨: %lld"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveaus: %lld"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -45371,6 +45435,12 @@
             "value": "Níveis: %lld"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveluri: %lld"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -45387,6 +45457,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ravni: %lld"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivåer: %lld"
           }
         },
         "tr": {
@@ -49451,130 +49527,6 @@
         }
       }
     },
-    "Measuring": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wird gemessen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Measuring"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Midiendo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mesure en cours"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mengukur"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Misurazione"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "計測中"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "측정 중"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pomiar"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medindo"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A medir"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Измерение"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meranie"
-          }
-        },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Merjenje"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ölçülüyor"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вимірювання"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đang đo"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "測量中"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在测量"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "測量中"
-          }
-        }
-      }
-    },
     "Missing Permissions": {
       "extractionState": "manual",
       "localizations": {
@@ -49862,6 +49814,12 @@
             "value": "모드"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modus"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -49880,6 +49838,12 @@
             "value": "Modo"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mod"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -49896,6 +49860,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Način"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läge"
           }
         },
         "tr": {
@@ -50572,6 +50542,12 @@
             "value": "휴지통으로 이동"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verplaats naar Prullenmand"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -50590,6 +50566,12 @@
             "value": "Mover para o Lixo"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mută în Coșul de gunoi"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -50606,6 +50588,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Premakni v smeti"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flytta till Papperskorgen"
           }
         },
         "tr": {
@@ -52900,130 +52888,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "沒有加入檔案或資料夾"
-          }
-        }
-      }
-    },
-    "No folders waiting": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine Ordner in der Warteschlange"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No folders waiting"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay carpetas en espera"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun dossier en attente"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tidak ada folder yang menunggu"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessuna cartella in attesa"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "待機中のフォルダはありません"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "대기 중인 폴더 없음"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brak oczekujących folderów"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nenhuma pasta aguardando"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem pastas à espera"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нет папок в очереди"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Žiadne čakajúce priečinky"
-          }
-        },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ni map v čakanju"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bekleyen klasör yok"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Немає папок у черзі"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Không có thư mục đang chờ"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "沒有等待中的資料夾"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有等待中的文件夹"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "沒有等待中的資料夾"
           }
         }
       }
@@ -55920,6 +55784,12 @@
             "value": "확인"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -55933,6 +55803,12 @@
           }
         },
         "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "ro": {
           "stringUnit": {
             "state": "translated",
             "value": "OK"
@@ -55954,6 +55830,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "V redu"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         },
         "tr": {
@@ -56878,6 +56760,12 @@
             "value": "시스템 설정 > 개인 정보 및 보안 > 전체 디스크 접근을 열고 다시 확인하세요"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Systeeminstellingen > Privacy en beveiliging > Volledige schijftoegang en controleer opnieuw"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -56896,6 +56784,12 @@
             "value": "Abra Ajustes do Sistema > Privacidade e Segurança > Acesso Total ao Disco e verifique novamente"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide Setări de sistem > Confidențialitate și securitate > Acces complet la disc, apoi verifică din nou"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -56912,6 +56806,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odprite Nastavitve sistema > Zasebnost in varnost > Poln dostop do diska in znova preverite"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna Systeminställningar > Integritet och säkerhet > Fullständig diskåtkomst och kontrollera igen"
           }
         },
         "tr": {
@@ -57948,6 +57848,12 @@
             "value": "기타"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overig"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -57966,6 +57872,12 @@
             "value": "Outros"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altele"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -57982,6 +57894,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Drugo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Övrigt"
           }
         },
         "tr": {
@@ -59927,130 +59845,6 @@
         }
       }
     },
-    "Pending": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wartend"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pending"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pendiente"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En attente"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menunggu"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In attesa"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "待機中"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "대기 중"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oczekujące"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pendente"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pendente"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "В очереди"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Čakajúce"
-          }
-        },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "V čakanju"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bekliyor"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "В черзі"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đang chờ"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "待處理"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "等待中"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "待處理"
-          }
-        }
-      }
-    },
     "Pending schedules": {
       "localizations": {
         "de": {
@@ -60885,6 +60679,142 @@
         }
       }
     },
+    "Pick a folder and scan its disk usage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen Ordner und scanne seine Festplattenauslastung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una carpeta y escanea su uso del disco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir un dossier et analyser son utilisation du disque"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih folder dan pindai penggunaan disknya"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli una cartella e analizza l’utilizzo del disco"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダを選択してディスク使用量をスキャン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폴더를 선택해 디스크 사용량을 스캔"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een map en scan het schijfgebruik"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz folder i przeskanuj użycie dysku"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma pasta e verifique o uso do disco"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma pasta e analise a utilização do disco"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege un dosar și scanează utilizarea discului"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите папку и просканируйте использование диска"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte priečinok a naskenujte využitie disku"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izberite mapo in skenirajte porabo diska"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj en mapp och skanna diskanvändningen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir klasör seçin ve disk kullanımını tarayın"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть теку та проскануйте використання диска"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn một thư mục và quét dung lượng đĩa của nó"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇資料夾並掃描其磁碟使用量"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择文件夹并扫描其磁盘使用量"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇資料夾並掃描其磁碟使用量"
+          }
+        }
+      }
+    },
     "Pick a folder to see what fills your disk.": {
       "localizations": {
         "de": {
@@ -60935,6 +60865,12 @@
             "value": "디스크를 채우는 항목을 확인하려면 폴더를 선택하세요."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een map om te zien wat je schijf vult."
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -60953,6 +60889,12 @@
             "value": "Escolha uma pasta para ver o que está a encher o seu disco."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege un dosar pentru a vedea ce îți umple discul."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -60969,6 +60911,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Izberite mapo in si oglejte, kaj zaseda vaš disk."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj en mapp för att se vad som fyller din disk."
           }
         },
         "tr": {
@@ -63891,6 +63839,142 @@
           "stringUnit": {
             "state": "translated",
             "value": "結束 Pearcleaner"
+          }
+        }
+      }
+    },
+    "Ready to scan %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereit zum Scannen von %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo para escanear %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prêt à analyser %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siap memindai %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto per scansionare %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@のスキャン準備ができました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 스캔 준비 완료"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar om %@ te scannen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowy do skanowania %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto para verificar %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto para analisar %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gata de scanarea %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готов к сканированию %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pripravený na skenovanie %@"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pripravljen za skeniranje %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klar att skanna %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ taramaya hazır"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готовий до сканування %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sẵn sàng quét %@"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "準備掃描 %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准备扫描 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "準備掃描 %@"
           }
         }
       }
@@ -66989,130 +67073,6 @@
         }
       }
     },
-    "Remove all": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle entfernen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove all"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quitar todo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tout retirer"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hapus semua"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rimuovi tutto"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "すべて削除"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "모두 제거"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usuń wszystkie"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remover tudo"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remover tudo"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Убрать все"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odstrániť všetko"
-          }
-        },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odstrani vse"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tümünü kaldır"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прибрати всі"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Xóa tất cả"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部移除"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部移除"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部移除"
-          }
-        }
-      }
-    },
     "Remove all files/folders": {
       "localizations": {
         "de": {
@@ -67699,130 +67659,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "從排除列表中移除"
-          }
-        }
-      }
-    },
-    "Remove from queue": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aus der Warteschlange entfernen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove from queue"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quitar de la cola"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retirer de la file"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hapus dari antrean"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rimuovi dalla coda"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "キューから削除"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "대기열에서 제거"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usuń z kolejki"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remover da fila"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remover da fila"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Убрать из очереди"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odstrániť z fronty"
-          }
-        },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odstrani iz čakalne vrste"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kuyruktan çıkar"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Прибрати з черги"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Xóa khỏi hàng đợi"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "從佇列移除"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从队列移除"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "從佇列移除"
           }
         }
       }
@@ -69548,6 +69384,12 @@
             "value": "다시 검색"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opnieuw scannen"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -69566,6 +69408,12 @@
             "value": "Reexaminar"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rescanează"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -69582,6 +69430,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ponovno skeniraj"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanna igen"
           }
         },
         "tr": {
@@ -69673,6 +69527,12 @@
             "value": "이 폴더 다시 스캔"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze map opnieuw scannen"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -69691,6 +69551,12 @@
             "value": "Reexaminar esta pasta"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rescanează acest dosar"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -69707,6 +69573,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ponovno preglej to mapo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanna om denna mapp"
           }
         },
         "tr": {
@@ -69921,6 +69793,12 @@
             "value": "%lld 레벨로 다시 스캔"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opnieuw scannen met %lld niveaus"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -69939,6 +69817,12 @@
             "value": "Analisar novamente com %lld níveis"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rescanează cu %lld niveluri"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -69955,6 +69839,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Znova optično preberi z %lld ravni"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanna igen med %lld nivåer"
           }
         },
         "tr": {
@@ -70045,6 +69935,12 @@
             "value": "관리자 권한으로 다시 스캔"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opnieuw scannen met beheerdersautorisatie"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -70063,6 +69959,12 @@
             "value": "Rescanear com autorização de administrador"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rescanează cu autorizare de administrator"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -70079,6 +69981,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ponovno preglej s skrbniškim pooblastilom"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanna igen med administratörsbehörighet"
           }
         },
         "tr": {
@@ -72186,6 +72094,12 @@
             "value": "Finder에서 보기"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toon in Finder"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -72204,6 +72118,12 @@
             "value": "Mostrar no Finder"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arată în Finder"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -72220,6 +72140,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pokaži v Finderju"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa i Finder"
           }
         },
         "tr": {
@@ -73811,6 +73737,12 @@
             "value": "Scannen"
           }
         },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan"
+          }
+        },
         "es": {
           "stringUnit": {
             "state": "translated",
@@ -73847,6 +73779,12 @@
             "value": "스캔"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -73865,6 +73803,12 @@
             "value": "Digitalizar"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanează"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -73881,6 +73825,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skeniraj"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanna"
           }
         },
         "tr": {
@@ -74089,6 +74039,12 @@
             "value": "스캔이 취소되었습니다. 일부 결과를 표시합니다."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan geannuleerd. Gedeeltelijke resultaten worden getoond."
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -74107,6 +74063,12 @@
             "value": "Análise cancelada. A mostrar resultados parciais."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanare anulată. Se afișează rezultatele parțiale."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -74123,6 +74085,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optično branje preklicano. Prikazani so delni rezultati."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanning avbröts. Visar partiella resultat."
           }
         },
         "tr": {
@@ -74405,130 +74373,6 @@
         }
       }
     },
-    "Scan queue": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scan-Warteschlange"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scan queue"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cola de escaneo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "File de scan"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Antrean pemindaian"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coda di scansione"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "スキャンキュー"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "스캔 대기열"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kolejka skanowania"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fila de varredura"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fila de análise"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Очередь сканирования"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fronta skenovania"
-          }
-        },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vrsta optičnega branja"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tarama kuyruğu"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Черга сканування"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hàng đợi quét"
-          }
-        },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "掃描佇列"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "扫描队列"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "掃描佇列"
-          }
-        }
-      }
-    },
     "Scan the chosen folder for git repositories": {
       "localizations": {
         "de": {
@@ -74703,6 +74547,12 @@
             "value": "%@ 스캔 중"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wordt gescand"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -74721,6 +74571,12 @@
             "value": "A analisar %@"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se scanează %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -74737,6 +74593,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optično branje %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skannar %@"
           }
         },
         "tr": {
@@ -75075,6 +74937,12 @@
             "value": "디스크 사용량 스캔 중"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schijfgebruik wordt gescand"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -75093,6 +74961,12 @@
             "value": "A analisar a utilização do disco"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se scanează utilizarea discului"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -75109,6 +74983,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optično branje porabe diska"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skannar diskanvändning"
           }
         },
         "tr": {
@@ -75199,6 +75079,12 @@
             "value": "폴더 스캔 중"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappen worden gescand"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -75217,6 +75103,12 @@
             "value": "A analisar pastas"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se scanează dosarele"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -75233,6 +75125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optično branje map"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skannar mappar"
           }
         },
         "tr": {
@@ -75323,6 +75221,12 @@
             "value": "하위 폴더 스캔 중 (%lld)"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Submappen worden gescand (%lld)"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -75341,6 +75245,12 @@
             "value": "A analisar subpastas (%lld)"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se scanează subdosarele (%lld)"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -75357,6 +75267,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optično branje podmap (%lld)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skannar undermappar (%lld)"
           }
         },
         "tr": {
@@ -85308,6 +85224,12 @@
             "value": "Space Lens"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Space Lens"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -85326,6 +85248,12 @@
             "value": "Space Lens"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Space Lens"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -85339,6 +85267,12 @@
           }
         },
         "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Space Lens"
+          }
+        },
+        "sv": {
           "stringUnit": {
             "state": "translated",
             "value": "Space Lens"
@@ -87093,6 +87027,12 @@
             "value": "중지"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -87111,6 +87051,12 @@
             "value": "Parar"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oprește"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -87127,6 +87073,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ustavi"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopp"
           }
         },
         "tr": {
@@ -87815,6 +87767,12 @@
             "value": "선버스트"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunburst"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -87833,6 +87791,12 @@
             "value": "Sunburst"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunburst"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -87846,6 +87810,12 @@
           }
         },
         "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunburst"
+          }
+        },
+        "sv": {
           "stringUnit": {
             "state": "translated",
             "value": "Sunburst"
@@ -88530,6 +88500,12 @@
             "value": "시스템 보호됨"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systeembeschermd"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -88548,6 +88524,12 @@
             "value": "Protegido pelo sistema"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protejat de sistem"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -88564,6 +88546,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zaščiteno s sistemom"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemskyddat"
           }
         },
         "tr": {
@@ -89126,6 +89114,12 @@
             "value": "스캔되고 표시되는 폴더 깊이는 정확하려면 새 스캔이 필요합니다."
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De diepte van gescande en getoonde mappen vereist een nieuwe scan om nauwkeurig te zijn."
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -89144,6 +89138,12 @@
             "value": "A profundidade das pastas analisadas e apresentadas precisa de uma nova análise para ser precisa."
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adâncimea dosarelor scanate și afișate necesită o scanare nouă pentru a fi exactă."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -89160,6 +89160,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Globina optično prebranih in prikazanih map zahteva novo optično branje za natančnost."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Djupet på skannade och visade mappar kräver en ny skanning för att vara korrekt."
           }
         },
         "tr": {
@@ -93650,6 +93656,12 @@
             "value": "트리맵"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treemap"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -93668,6 +93680,12 @@
             "value": "Treemap"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treemap"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -93681,6 +93699,12 @@
           }
         },
         "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treemap"
+          }
+        },
+        "sv": {
           "stringUnit": {
             "state": "translated",
             "value": "Treemap"
@@ -102410,6 +102434,12 @@
             "value": "%@ 스캔 권한 대기 중"
           }
         },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachten op toestemming om %@ te scannen"
+          }
+        },
         "pl": {
           "stringUnit": {
             "state": "translated",
@@ -102428,6 +102458,12 @@
             "value": "A aguardar permissão para analisar %@"
           }
         },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se așteaptă permisiunea de a scana %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -102444,6 +102480,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Čakanje na dovoljenje za optično branje %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Väntar på behörighet att skanna %@"
           }
         },
         "tr": {
@@ -102598,6 +102640,142 @@
           "stringUnit": {
             "state": "translated",
             "value": "等待設定時間表"
+          }
+        }
+      }
+    },
+    "Waiting to be scanned": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet darauf, gescannt zu werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendiente de escanear"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente d’analyse"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunggu untuk dipindai"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In attesa di scansione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキャン待ち"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스캔 대기 중"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wacht op de scan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oczekuje na skanowanie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aguardando verificação"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A aguardar análise"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Așteaptă să fie scanat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ожидает сканирования"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čaká na skenovanie"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čaka na skeniranje"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Väntar på att skannas"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taranmayı bekliyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очікує на сканування"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chờ quét"
+          }
+        },
+        "zh-HK": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待掃描"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待扫描"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待掃描"
           }
         }
       }
