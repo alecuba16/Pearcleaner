@@ -146,3 +146,19 @@ struct SpaceLensNode: Identifiable, Sendable {
                             bytes[8], bytes[9], bytes[10], bytes[11], bytes[12], bytes[13], bytes[14], bytes[15]))
     }
 }
+
+// Both charts share the same tooltip second line. Protected tiles are measured
+// like any other, so the size stays visible and the protected flag rides along;
+// only a zero-size root (pre-walk) or an access error replaces the number.
+// Lives on the model so the SPM coverage harness can exercise it.
+extension SpaceLensNode {
+    func tooltipDetail() -> String {
+        if let accessError = accessError { return accessError }
+        if isProtected {
+            return size == 0
+                ? String(localized: "System protected")
+                : formatBytes(size) + " \u{00b7} " + String(localized: "System protected")
+        }
+        return formatBytes(size)
+    }
+}

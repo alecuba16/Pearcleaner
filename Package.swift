@@ -150,6 +150,7 @@ let package = Package(
             sources: [
                 "Pearcleaner/Logic/SpaceLens/SpaceLensNode.swift",
                 "Pearcleaner/Logic/SpaceLens/SpaceLensScanner.swift",
+                "Pearcleaner/Logic/ByteFormat.swift",
                 "Pearcleaner/Logic/SessionPrivilegeManager.swift",
                 "Shared/PrivilegedBundleThinner.swift"
             ]
@@ -225,6 +226,11 @@ let package = Package(
                 "Pearcleaner/Logic/GitCleanup/GitCleanupModels.swift",
                 "Pearcleaner/Logic/GitCleanup/GitCleanupService.swift"
             ]
+        ),
+        .testTarget(
+            name: "SpaceLensCoverageTests",
+            dependencies: ["SpaceLensCoverage"],
+            path: "TestsPackages/SpaceLensCoverage/Tests"
         ),
         .testTarget(
             name: "GitCleanupCoverageTests",

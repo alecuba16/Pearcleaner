@@ -845,13 +845,8 @@ private func formatTimeInterval(_ interval: TimeInterval) -> String {
     }
 }
 
-/// Format bytes into human-readable string
-func formatBytes(_ bytes: Int64) -> String {
-    let formatter = ByteCountFormatter()
-    formatter.allowedUnits = [.useAll]
-    formatter.countStyle = .file
-    return formatter.string(fromByteCount: bytes)
-}
+// formatBytes moved to ByteFormat.swift so the SPM coverage harness can compile
+// it without the rest of this file's import surface
 
 // MARK: - Unified Privileged Command Execution
 /// Unified wrapper for executing privileged commands. All privileged work now

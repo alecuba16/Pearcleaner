@@ -355,7 +355,8 @@ actor SpaceLensScanner {
                                   isProtected: isProtectedRoot(url.path))
 
         let keys: [URLResourceKey] = [.isDirectoryKey, .isPackageKey, .isSymbolicLinkKey,
-                                     .totalFileAllocatedSizeKey, .fileAllocatedSizeKey]
+                                     .totalFileAllocatedSizeKey, .fileAllocatedSizeKey,
+                                     .fileResourceIdentifierKey, .isReadableKey]
         guard let enumerator = fm.enumerator(at: url, includingPropertiesForKeys: keys, options: []) else {
             // Enumerator creation fails when the folder is unreadable (TCC or root-owned)
             node.accessError = String(localized: "Access denied")
@@ -373,6 +374,15 @@ actor SpaceLensScanner {
         // their contents, so any file under one of these lands on the package node
         // itself and never descends into Contents/Library/etc
         var packagePaths: Set<String> = []
+        // Hardlinks share one inode, so each path reports the full allocated size and a
+        // multi-link file would count twice. The first path pays, later ones keep their
+        // tile but contribute 0, matching du. The resource identifier is opaque Data;
+        // filesystems that report none simply never dedup.
+        var seenFileIDs: Set<Data> = []
+        // Top-level children the enumerator could not descend into. NSDirectoryEnumerator
+        // yields a chmod-000/TCC folder as a silent zero-size entry with no error, which
+        // would read as an empty folder and hide the admin-rescan offer.
+        var deniedChildNames: Set<String> = []
         var itemCount = 0
         var lastPublish = ContinuousClock.now
 
@@ -385,7 +395,23 @@ actor SpaceLensScanner {
             if values.isSymbolicLink == true { continue }
 
             let allocated = Int64(values.totalFileAllocatedSize ?? values.fileAllocatedSize ?? 0)
-            subtreeSize += allocated
+            var counted = allocated
+            if values.isDirectory != true, let fileID = values.fileResourceIdentifier as? Data {
+                if !seenFileIDs.insert(fileID).inserted { counted = 0 }
+            }
+            subtreeSize += counted
+
+            if values.isDirectory == true, values.isReadable == false {
+                guard fileURL.path.hasPrefix(parentPath + "/") else { continue }
+                let rel = String(fileURL.path.dropFirst(parentPath.count + 1))
+                let components = rel.split(separator: "/", omittingEmptySubsequences: true)
+                // Only a direct child's denial marks the tile. A denied folder deeper
+                // down would pin the error on a readable, fully measured ancestor and
+                // block its drilldown, so those keep the pre-change invisible behavior.
+                if components.count == 1, let childName = components.first.map(String.init) {
+                    deniedChildNames.insert(childName)
+                }
+            }
 
             if values.isDirectory == true, values.isPackage == true {
                 packagePaths.insert(fileURL.path)
@@ -403,7 +429,7 @@ actor SpaceLensScanner {
                 tree = ChildTree(key: childName, parentPath: parentPath)
                 childTrees[childName] = tree
             }
-            tree.add(components: components, size: allocated, maxDepth: maxDepth,
+            tree.add(components: components, size: counted, maxDepth: maxDepth,
                      packageRoots: packagePaths)
 
             if let onProgress = onProgress, itemCount % 500 == 0,
@@ -443,6 +469,11 @@ actor SpaceLensScanner {
         // everything below, the package's own top-level children never become tiles
         if maxDepth >= 1 {
             node.children = childTrees.values.map { $0.snapshot() }.sorted { $0.size > $1.size }
+            // Denial detected on a child folder whose subtree the enumerator never reached:
+            // mark the tile so hasAccessErrors() surfaces it and the frontier never descends.
+            for index in node.children.indices where deniedChildNames.contains(node.children[index].name) {
+                node.children[index].accessError = String(localized: "Access denied")
+            }
         }
         return node
     }
