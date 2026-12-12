@@ -150,6 +150,7 @@ let package = Package(
             sources: [
                 "Pearcleaner/Logic/SpaceLens/SpaceLensNode.swift",
                 "Pearcleaner/Logic/SpaceLens/SpaceLensScanner.swift",
+                "Pearcleaner/Logic/ByteFormat.swift",
                 "Pearcleaner/Logic/SessionPrivilegeManager.swift",
                 "Shared/PrivilegedBundleThinner.swift"
             ]

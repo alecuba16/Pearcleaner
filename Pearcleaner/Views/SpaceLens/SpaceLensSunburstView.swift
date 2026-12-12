@@ -142,7 +142,7 @@ struct SpaceLensSunburstView: View {
                 .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(ThemeColors.shared(for: colorScheme).primaryText)
                 .lineLimit(1)
-            Text(SpaceLensLayout.tooltipDetail(node: node))
+            Text(node.tooltipDetail())
                 .font(.system(size: 10))
                 .foregroundStyle(ThemeColors.shared(for: colorScheme).secondaryText)
         }
