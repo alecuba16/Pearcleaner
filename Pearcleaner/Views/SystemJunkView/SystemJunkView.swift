@@ -306,6 +306,7 @@ struct SystemJunkView: View {
     }
 
     private func startSearch() {
+        currentSearcher?.stop()
         GlobalConsoleManager.shared.appendOutput("Starting system junk search...\n", source: "System Junk")
         updateOnMain {
             junkItems = []

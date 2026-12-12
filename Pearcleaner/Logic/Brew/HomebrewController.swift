@@ -1804,9 +1804,11 @@ class HomebrewController: ObservableObject {
         process.standardError = Pipe()
 
         try process.run()
+
+        // Drain the pipe before waiting so a large result cannot deadlock the child.
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
 
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
         let output = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
 
         if process.terminationStatus == 0 && !output.isEmpty {
@@ -2046,9 +2048,11 @@ class HomebrewController: ObservableObject {
         process.standardError = Pipe()
 
         try process.run()
+
+        // Drain the pipe before waiting so a large result cannot deadlock the child.
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
 
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
         let output = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
 
         // If config key doesn't exist or is empty, analytics are enabled by default
