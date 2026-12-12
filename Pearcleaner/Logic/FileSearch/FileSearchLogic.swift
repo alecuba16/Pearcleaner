@@ -129,7 +129,11 @@ class FileSearchEngine {
                 let usersPath = (rootPath as NSString).appendingPathComponent("Users")
                 await searchFolder(usersPath, resourceKeys: resourceKeys, includeHiddenFiles: includeHiddenFiles, filters: filters, batch: &batch, batchSize: batchSize, firstMatchFlushed: &firstMatchFlushed, onBatchFound: onBatchFound)
 
-                if shouldStop { return }
+                if shouldStop {
+                    // Do not drop matches already collected when the user stops.
+                    if !batch.isEmpty { await flushBatch(&batch, onBatchFound: onBatchFound) }
+                    return
+                }
 
                 // Then search other top-level directories
                 do {

@@ -65,6 +65,11 @@ class GlobalConsoleManager: ObservableObject {
         // open; without this the buffer only shrinks when the console is hidden.
         if consoleOutput.utf8.count > Self.appendTrimThreshold {
             trimOutput(toLines: Self.appendTrimLines)
+            // A single newline-free chunk can defeat the line trim, so cap the
+            // hard size too and keep the tail.
+            if consoleOutput.utf8.count > Self.appendTrimThreshold {
+                consoleOutput = String(consoleOutput.suffix(Self.appendTrimThreshold / 2))
+            }
         }
     }
 

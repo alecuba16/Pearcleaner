@@ -322,6 +322,9 @@ struct SystemJunkView: View {
 
             searcher.pruneableSearch {
                 updateOnMain {
+                    // A cancelled scan still runs its completion, so a stale one would
+                    // publish its partial items and clear the freshly assigned searcher.
+                    guard self.currentSearcher === searcher else { return }
                     self.appState.systemJunkItems = junkItems
                     self.appState.systemJunkLastRefresh = Date()
                     self.lastRefreshDate = appState.systemJunkLastRefresh
