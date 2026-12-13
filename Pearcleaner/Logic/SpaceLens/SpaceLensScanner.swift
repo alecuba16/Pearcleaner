@@ -242,6 +242,18 @@ actor SpaceLensScanner {
         (try? URL(fileURLWithPath: path).resourceValues(forKeys: [.isPackageKey]))?.isPackage == true
     }
 
+    // Marks the folders the enumerator could not enter. Matching on the full path
+    // keeps a readable sibling of the same name unmarked; a denied folder deeper than
+    // the exposed tiles has no tile to mark and stays invisible by design.
+    nonisolated static func markDenied(_ node: inout SpaceLensNode, deniedPaths: Set<String>) {
+        if deniedPaths.contains(node.url.path) {
+            node.accessError = String(localized: "Access denied")
+        }
+        for index in node.children.indices {
+            markDenied(&node.children[index], deniedPaths: deniedPaths)
+        }
+    }
+
     nonisolated static func isProtectedRoot(_ path: String) -> Bool {
         if protectedRootPaths.contains(path) { return true }
         return protectedRootPaths.contains { path.hasPrefix($0 + "/") }
@@ -333,10 +345,11 @@ actor SpaceLensScanner {
         // keys, and fetching it per file costs another stat the walk does not need.
         // The resource identifier is opaque Data; filesystems that report none simply
         // never dedup.
-        // Top-level children the enumerator could not descend into. NSDirectoryEnumerator
-        // yields a chmod-000/TCC folder as a silent zero-size entry with no error, which
-        // would read as an empty folder and hide the admin-rescan offer.
-        var deniedChildNames: Set<String> = []
+        // Folders the enumerator could not descend into. NSDirectoryEnumerator yields a
+        // chmod-000/TCC folder as a silent zero-size entry with no error, which would read
+        // as an empty folder and hide the admin-rescan offer. Paths, not names: the tile
+        // to mark is the denied folder itself, not a sibling its parent exposes.
+        var deniedPaths: Set<String> = []
         var itemCount = 0
         var lastPublish = ContinuousClock.now
         // The pooled loop body cannot await, so it hands the periodic yield and progress
@@ -368,11 +381,13 @@ actor SpaceLensScanner {
                     guard fileURL.path.hasPrefix(parentPath + "/") else { return }
                     let rel = String(fileURL.path.dropFirst(parentPath.count + 1))
                     let components = rel.split(separator: "/", omittingEmptySubsequences: true)
-                    // Only a direct child's denial marks the tile. A denied folder deeper
-                    // down would pin the error on a readable, fully measured ancestor and
-                    // block its drilldown, so those keep the pre-change invisible behavior.
-                    if components.count == 1, let childName = components.first.map(String.init) {
-                        deniedChildNames.insert(childName)
+                    // Only a direct child's denial marks the tile, and it is keyed by
+                    // path so the marker lands on the denied folder itself rather than on
+                    // a readable sibling. A denied folder deeper down would pin the error
+                    // on a readable, fully measured ancestor and block its drilldown, so
+                    // those keep the pre-change invisible behavior.
+                    if components.count == 1 {
+                        deniedPaths.insert(fileURL.path)
                     }
                 }
 
@@ -442,10 +457,11 @@ actor SpaceLensScanner {
         // everything below, the package's own top-level children never become tiles
         if maxDepth >= 1 {
             node.children = childTrees.values.map { $0.snapshot() }.sorted { $0.size > $1.size }
-            // Denial detected on a child folder whose subtree the enumerator never reached:
-            // mark the tile so hasAccessErrors() surfaces it and the frontier never descends.
-            for index in node.children.indices where deniedChildNames.contains(node.children[index].name) {
-                node.children[index].accessError = String(localized: "Access denied")
+            // Denial detected on a folder whose subtree the enumerator never reached: mark
+            // that tile so hasAccessErrors() surfaces it and drilldown offers the admin
+            // rescan. Only the denied folder's own tile is touched.
+            if !deniedPaths.isEmpty {
+                Self.markDenied(&node, deniedPaths: deniedPaths)
             }
         }
         return node

@@ -291,6 +291,35 @@ struct SpaceLensHardlinkDedupTests {
         #expect(node.size > 0)
     }
 
+    // A denied folder reads as "Access denied" instead of an empty folder, which is
+    // what offers the admin rescan. The marker belongs to the denied folder's own tile,
+    // keyed by path, so a readable folder that exposes it is never flagged. Only a walk
+    // root's direct child is markable: a denial one ring deeper would pin the error on a
+    // readable ancestor and block that ancestor's drilldown, so it stays quiet.
+    @Test func deniedFolderMarksItsOwnTileAndNotTheExposingAncestor() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let outer = dir.appendingPathComponent("outer")
+        let locked = outer.appendingPathComponent("locked")
+        try FileManager.default.createDirectory(at: locked, withIntermediateDirectories: true)
+        _ = try write(4096, name: "kept.bin", in: outer)
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: locked.path) }
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: locked.path)
+
+        // Walking outer makes "locked" a direct child: markable, and outer stays clean
+        let parentWalk = await SpaceLensScanner.walkDirectory(url: outer, skipFirmlinks: false, maxDepth: 1)
+        let lockedTile = try #require(parentWalk.children.first { $0.name == "locked" })
+        #expect(lockedTile.accessError != nil)
+        #expect(parentWalk.hasAccessErrors())
+
+        // Walking from above leaves the denial one ring too deep: quiet, no ancestor flag
+        let grandparentWalk = await SpaceLensScanner.walkDirectory(url: dir, skipFirmlinks: false, maxDepth: 1)
+        let outerTile = try #require(grandparentWalk.children.first { $0.name == "outer" })
+        #expect(outerTile.accessError == nil)
+        #expect(!grandparentWalk.hasAccessErrors())
+    }
+
     // rescanSubtree backs lazy drill-down and admin rescans: a missing path must
     // read as gone (nil), a file must come back as a leaf, and a folder must
     // agree with the same walk the main scan would have run.
