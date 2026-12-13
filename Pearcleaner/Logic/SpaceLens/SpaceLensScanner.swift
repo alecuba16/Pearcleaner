@@ -80,21 +80,17 @@ actor SpaceLensScanner {
         gen <= cancelledThrough
     }
 
-    // MARK: Breadth-first scan
+    // MARK: Scan
 
-    // Level-synchronous walk for every scan (queue or direct): depth 1 fully
-    // completes (its folders measured wave by wave) before depth 2 starts, and
-    // so on. Cancelling between levels leaves every finished level fully
-    // measured, and the published tree grows one ring at a time.
-    //
-    // Each depth is a wave of walker tasks over the folders the previous level
-    // discovered. walkDirectory(maxDepth: 1) measures a folder's whole subtree
-    // while exposing only its direct children, which is exactly what a BFS level
-    // needs: sizes come from the deep walk, the next frontier comes from the
-    // children it exposed in the same pass.
-    func breadthFirstScan(target: URL, isFullDisk: Bool, maxDepth: Int = 1,
-                          onPartialTree: ((SpaceLensNode) async -> Void)? = nil,
-                          onLevelFinished: ((Int) async -> Void)? = nil) async -> SpaceLensNode {
+    // One pass per scan: every top-level entry gets a single
+    // walk at the full requested depth, so each subtree is enumerated exactly
+    // once. The previous level-by-level BFS re-walked each frontier folder with
+    // maxDepth 1, and walkDirectory always measures the whole subtree, so a
+    // subtree at depth d was measured d times. Cancelling mid-wave keeps every
+    // completed top-level subtree; the remaining ones simply never appear.
+    // waveSize 8 still throttles disk contention across the top-level entries.
+    func scan(target: URL, isFullDisk: Bool, maxDepth: Int = 1,
+              onPartialTree: ((SpaceLensNode) async -> Void)? = nil) async -> SpaceLensNode {
         generation += 1
         let gen = generation
         let skipFirmlinks = isFullDisk || target.path == "/"
@@ -115,14 +111,11 @@ actor SpaceLensScanner {
         var root = SpaceLensNode(url: target, name: rootName, isProtected: Self.isProtectedRoot(target.path))
         await onPartialTree?(root)
 
-        // Folders whose children the next level will expose: after the depth-1
-        // wave, the target's grandchildren (the walked dirs already exposed
-        // their own children, so re-walking those same dirs would change nothing).
-        // Files are measured, never queued; packages stay atomic tiles at any depth.
-        var frontier: [SpaceLensNode] = []
+        // Scan-scoped hardlink dedup: a file linked across two top-level entries
+        // must count once across the whole scan, so the seen-inode set spans every
+        // walkDirectory call, not one.
+        let seenFileIDs = SeenFileIDs()
 
-        // Depth 1 wave over the target's own entries. The frontier bookkeeping
-        // differs from deeper waves, so the loop stays separate.
         let entries = Self.topLevelEntries(of: target, fm: fm)
         var index = 0
         let waveSize = 8
@@ -136,8 +129,9 @@ actor SpaceLensScanner {
                     group.addTask {
                         if entry.isDir {
                             // Packages measure recursively but stay one atomic tile
-                            let depth = entry.isPackage ? 0 : 1
-                            return await Self.walkDirectory(url: entry.url, skipFirmlinks: skipFirmlinks, maxDepth: depth)
+                            let depth = entry.isPackage ? 0 : maxDepth
+                            return await Self.walkDirectory(url: entry.url, skipFirmlinks: skipFirmlinks, maxDepth: depth,
+                                                            seenFileIDs: seenFileIDs)
                         }
                         return SpaceLensNode(url: entry.url,
                                              size: await Self.allocatedSize(url: entry.url) ?? 0,
@@ -152,9 +146,6 @@ actor SpaceLensScanner {
                     if node.accessError == "cancelled" { continue }
                     root.children.append(node)
                     root.size += node.size
-                    for child in node.children where child.isDirectoryOnDisk && !child.isPackage && child.accessError == nil {
-                        frontier.append(child)
-                    }
                     // Same cadence rule as walkDirectory: at most one
                     // partial publish per second
                     if ContinuousClock.now - lastPublish >= .seconds(1) {
@@ -167,68 +158,6 @@ actor SpaceLensScanner {
 
         root = root.sortedBySize()
         await onPartialTree?(root)
-        await onLevelFinished?(1)
-
-        // Deeper levels. The wave re-walks each frontier folder with maxDepth 1:
-        // the walk measures the whole subtree again (sizes barely move, it is the
-        // same disk) and exposes the direct children the previous level's walk did
-        // not. The new frontier is the union of those children.
-        var level = 2
-        while level <= maxDepth, !Task.isCancelled, !isCancelled(gen) {
-            let expandable = frontier
-            guard !expandable.isEmpty else { break }
-            frontier = []
-
-            var replacements: [UUID: SpaceLensNode] = [:]
-            var cancelledMidWave = false
-            var waveItemCount = 0
-            var lastPublish = ContinuousClock.now
-            await withTaskGroup(of: SpaceLensNode.self) { group in
-                var index = 0
-                let waveSize = 8
-                while index < expandable.count, !Task.isCancelled, !isCancelled(gen) {
-                    let wave = expandable[index..<min(index + waveSize, expandable.count)]
-                    index += wave.count
-
-                    for parent in wave {
-                        group.addTask {
-                            await Self.walkDirectory(url: parent.url, skipFirmlinks: skipFirmlinks, maxDepth: 1)
-                        }
-                    }
-                    for await child in group {
-                        if isCancelled(gen) || Task.isCancelled {
-                            cancelledMidWave = true
-                            group.cancelAll()
-                            break
-                        }
-                        if child.accessError == "cancelled" { continue }
-                        replacements[child.id] = child
-                        for node in child.children where node.isDirectoryOnDisk && !node.isPackage && node.accessError == nil {
-                            frontier.append(node)
-                        }
-                        // Partial publishes inside the wave keep the chart alive;
-                        // time-throttled, same cadence rule as walkDirectory.
-                        waveItemCount += 1
-                        if waveItemCount % 50 == 0, ContinuousClock.now - lastPublish >= .seconds(1) {
-                            lastPublish = ContinuousClock.now
-                            let snapshot = root.replacing(replacements)
-                            await onPartialTree?(snapshot)
-                        }
-                    }
-                }
-            }
-            if cancelledMidWave {
-                // Keep the in-progress level's finished folders so the final tree
-                // matches the last partial the UI saw, not a smaller one
-                root = root.replacing(replacements).sortedBySize()
-                break
-            }
-
-            root = root.replacing(replacements).sortedBySize()
-            await onPartialTree?(root)
-            await onLevelFinished?(level)
-            level += 1
-        }
 
         return root
     }
@@ -245,7 +174,11 @@ actor SpaceLensScanner {
             return SpaceLensNode(url: url, size: await Self.allocatedSize(url: url) ?? 0)
         }
         let depth = Self.isPackageAtPath(url.path) ? 0 : maxDepth
-        return await Self.walkDirectory(url: url, skipFirmlinks: skipFirmlinks, maxDepth: depth)
+        // Fresh dedup set per rescan: a hardlink crossing this subtree's border
+        // has no sibling path inside it to dedup against, and threading the
+        // original scan's set would miss files created since that scan anyway.
+        return await Self.walkDirectory(url: url, skipFirmlinks: skipFirmlinks, maxDepth: depth,
+                                        seenFileIDs: SeenFileIDs())
     }
 
     // MARK: Privileged scan (du -k -x)
@@ -332,12 +265,29 @@ actor SpaceLensScanner {
         return realpath(url.path, &buf).map { String(cString: $0) } ?? url.path
     }
 
+    // Scan-scoped hardlink dedup shared by the walker tasks of one scan. The
+    // wave tasks run concurrently, so a plain Set<Data> would race; the lock is
+    // a few instructions per non-directory file against the disk read next to it.
+    final class SeenFileIDs: @unchecked Sendable {
+        private let lock = NSLock()
+        private var ids: Set<Data> = []
+
+        // Returns false when the inode was already counted by another subtree
+        // of the same scan, so the duplicate path keeps its tile but contributes 0
+        func insert(_ id: Data) -> Bool {
+            lock.lock()
+            defer { lock.unlock() }
+            return ids.insert(id).inserted
+        }
+    }
+
     // The enumerator returns the whole subtree flat. Each item adds its allocated size to
     // the subtree total and to its chain of ancestor nodes down to maxDepth, so one pass
     // yields a real multi-level tree instead of single-level children with sums inside.
     // onProgress republishes the partial subtree on a time interval, not per item, so the
     // UI refreshes at a steady cadence instead of in a hot loop.
     nonisolated static func walkDirectory(url: URL, skipFirmlinks: Bool, maxDepth: Int = 1,
+                                          seenFileIDs: SeenFileIDs = SeenFileIDs(),
                                           onProgress: ((SpaceLensNode) async -> Void)? = nil) async -> SpaceLensNode {
         if Task.isCancelled {
             return SpaceLensNode(url: url, accessError: "cancelled")
@@ -376,9 +326,12 @@ actor SpaceLensScanner {
         var packagePaths: Set<String> = []
         // Hardlinks share one inode, so each path reports the full allocated size and a
         // multi-link file would count twice. The first path pays, later ones keep their
-        // tile but contribute 0, matching du. The resource identifier is opaque Data;
-        // filesystems that report none simply never dedup.
-        var seenFileIDs: Set<Data> = []
+        // tile but contribute 0, matching du. The set is caller-scoped so a link across
+        // two subtrees of one scan counts once, not once per subtree. Every
+        // non-directory file is inserted: nlink is not among the enumerator's prefetched
+        // keys, and fetching it per file costs another stat the walk does not need.
+        // The resource identifier is opaque Data; filesystems that report none simply
+        // never dedup.
         // Top-level children the enumerator could not descend into. NSDirectoryEnumerator
         // yields a chmod-000/TCC folder as a silent zero-size entry with no error, which
         // would read as an empty folder and hide the admin-rescan offer.
@@ -406,7 +359,7 @@ actor SpaceLensScanner {
                 let allocated = Int64(values.totalFileAllocatedSize ?? values.fileAllocatedSize ?? 0)
                 var counted = allocated
                 if values.isDirectory != true, let fileID = values.fileResourceIdentifier as? Data {
-                    if !seenFileIDs.insert(fileID).inserted { counted = 0 }
+                    if !seenFileIDs.insert(fileID) { counted = 0 }
                 }
                 subtreeSize += counted
 
@@ -579,13 +532,16 @@ actor SpaceLensScanner {
         let fm = FileManager.default
         var node = SpaceLensNode(url: URL(fileURLWithPath: "/System"), isProtected: true)
         guard let children = try? fm.contentsOfDirectory(atPath: "/System") else { return node }
+        // One set across the whole /System walk, same scan-scope dedup contract
+        let seenFileIDs = SeenFileIDs()
 
         for childName in children.sorted() {
             if Task.isCancelled { break }
             if childName == "Volumes" { continue }
             let childURL = URL(fileURLWithPath: "/System/\(childName)")
             if isDirectory(url: childURL, fm: fm) {
-                let childNode = await walkDirectory(url: childURL, skipFirmlinks: true, maxDepth: maxDepth)
+                let childNode = await walkDirectory(url: childURL, skipFirmlinks: true, maxDepth: maxDepth,
+                                                    seenFileIDs: seenFileIDs)
                 node.size += childNode.size
                 node.children.append(childNode)
             } else {

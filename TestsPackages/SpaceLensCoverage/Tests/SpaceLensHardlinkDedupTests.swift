@@ -42,6 +42,32 @@ struct SpaceLensHardlinkDedupTests {
         #expect(walked.size == measured)
     }
 
+    // Same file hardlinked into two sibling directories: the scan walks each
+    // directory as its own subtree, so only a scan-scoped dedup set (not one
+    // per walkDirectory call) can count the shared inode once.
+    @Test func hardlinkAcrossDirectoriesCountedOncePerScan() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let dirA = dir.appendingPathComponent("dirA")
+        let dirB = dir.appendingPathComponent("dirB")
+        try FileManager.default.createDirectory(at: dirA, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: dirB, withIntermediateDirectories: true)
+        let file = try write(4096, name: "shared.bin", in: dirA)
+        try FileManager.default.linkItem(at: file, to: dirB.appendingPathComponent("shared.bin"))
+
+        let referenceDir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: referenceDir) }
+        try write(4096, name: "single.bin", in: referenceDir)
+
+        // referenceDir is a top-level file-less directory, so both measured trees
+        // carry only the one hardlinked file's block-rounded size
+        let measured = await SpaceLensScanner.walkDirectory(url: referenceDir, skipFirmlinks: false, maxDepth: 1).size
+        let scanner = SpaceLensScanner()
+        let scanned = await scanner.scan(target: dir, isFullDisk: false, maxDepth: 1)
+        #expect(scanned.size == measured)
+    }
+
     @Test func hardlinkKeepsBothTiles() async throws {
         let dir = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: dir) }
