@@ -143,7 +143,194 @@ struct SpaceLensHardlinkDedupTests {
         #expect(walked.size == 0)
         #expect(walked.children.isEmpty)
     }
+
+    // Top-level files took a different branch than folders in the single-pass
+    // scan: pre-change BFS levels only ever saw directories, so a loose file at
+    // the target's top level was never asserted to keep its own tile and size.
+    @Test func topLevelFileKeepsOwnTileAndSize() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        _ = try write(4096, name: "loose.bin", in: dir)
+        let sub = dir.appendingPathComponent("sub")
+        try FileManager.default.createDirectory(at: sub, withIntermediateDirectories: true)
+        _ = try write(4096, name: "inside.bin", in: sub)
+
+        let scanner = SpaceLensScanner()
+        let root = await scanner.scan(target: dir, isFullDisk: false, maxDepth: 1)
+
+        let fileTile = try #require(root.children.first { $0.name == "loose.bin" })
+        let subTile = try #require(root.children.first { $0.name == "sub" })
+        #expect(fileTile.size > 0)
+        #expect(fileTile.children.isEmpty)
+        #expect(subTile.size > 0)
+        #expect(root.size == fileTile.size + subTile.size)
+        #expect(root.children.count == 2)
+    }
+
+    // The pre-walk directory guard is the only path where scan() answers with a
+    // file-sized root; without it the caller has no way to know a non-folder
+    // target was measured at all instead of returning an empty tree.
+    @Test func scanOnRegularFileTargetMeasuresLeafRoot() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let file = try write(4096, name: "single.bin", in: dir)
+
+        let scanner = SpaceLensScanner()
+        let root = await scanner.scan(target: file, isFullDisk: false, maxDepth: 1)
+
+        #expect(root.name == "single.bin")
+        #expect(root.children.isEmpty)
+        #expect(root.size > 0)
+
+        let reference = await SpaceLensScanner.walkDirectory(url: dir, skipFirmlinks: false, maxDepth: 1)
+        let referenceChild = try #require(reference.children.first { $0.name == "single.bin" })
+        #expect(root.size == referenceChild.size)
+    }
+
+    // Full-disk scans name the root by volume, not by lastPathComponent (""
+    // for "/"); scanning "/" in a test is off-limits, so isFullDisk on a temp
+    // dir exercises the same volumeName branch without the whole-disk walk.
+    @Test func fullDiskFlagNamesRootByVolume() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        _ = try write(4096, name: "payload.bin", in: dir)
+
+        let scanner = SpaceLensScanner()
+        let root = await scanner.scan(target: dir, isFullDisk: true, maxDepth: 1)
+
+        #expect(!root.name.isEmpty)
+        #expect(root.name != dir.lastPathComponent)
+        #expect(root.size > 0)
+        #expect(root.children.count == 1)
+    }
+
+    // Cancellation is generation-based, and the invariant a user can observe is
+    // that a cancelled scan never grows a tile for a folder the walker abandoned.
+    // Partial-vs-complete is timing dependent (the scanner publishes on a
+    // 1-second throttle, and a fast disk can finish a whole wave between two
+    // publishes), so this asserts only what must hold either way: no internal
+    // "cancelled" marker escapes, and the tree keeps whatever it did measure.
+    @Test func cancelledScanNeverSurfacesCancelledTile() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let entryCount = 400
+        for index in 0..<entryCount {
+            let sub = dir.appendingPathComponent(String(format: "d%04d", index))
+            try FileManager.default.createDirectory(at: sub, withIntermediateDirectories: true)
+            try Data(repeating: 1, count: 16).write(to: sub.appendingPathComponent("f.bin"))
+        }
+
+        let scanner = SpaceLensScanner()
+        // Cancel from the first publish (the empty root, emitted before any wave
+        // starts). That is a real mid-scan cancel, and it needs no timing luck.
+        let cancelled = CancelOnce()
+        let root = await scanner.scan(target: dir, isFullDisk: false, maxDepth: 1) { _ in
+            if await cancelled.claim() { await scanner.cancel() }
+        }
+
+        #expect(await cancelled.claimed)
+        func assertNoCancelledTile(_ node: SpaceLensNode) {
+            #expect(node.accessError != "cancelled")
+            for child in node.children { assertNoCancelledTile(child) }
+        }
+        assertNoCancelledTile(root)
+        #expect(root.children.count <= entryCount)
+    }
+
+    // A later scan must survive a cancel that was aimed at an earlier one: the
+    // generation counter exists so a cancel landing after a restart cannot kill
+    // the new scan. Two sequential scans prove the second one still completes.
+    @Test func cancelFromEarlierScanDoesNotKillTheNext() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+        _ = try write(4096, name: "payload.bin", in: dir)
+
+        let scanner = SpaceLensScanner()
+        await scanner.cancel()
+        let first = await scanner.scan(target: dir, isFullDisk: false, maxDepth: 1)
+        await scanner.cancel()
+        let second = await scanner.scan(target: dir, isFullDisk: false, maxDepth: 1)
+
+        #expect(first.size > 0)
+        #expect(second.size > 0)
+        #expect(second.children.count == 1)
+    }
+
+    // A full-disk walk prunes /System/Volumes by name, because that subtree is the
+    // Data volume's firmlink alias surface and walking it would read the whole disk
+    // twice. The fixture can never be "real" /System, so the root is a parameter.
+    @Test func systemShallowWalkSkipsVolumesAndMeasuresTheRest() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let volumes = dir.appendingPathComponent("Volumes")
+        try FileManager.default.createDirectory(at: volumes, withIntermediateDirectories: true)
+        try Data(repeating: 1, count: 65536).write(to: volumes.appendingPathComponent("padded.bin"))
+
+        let keep = dir.appendingPathComponent("Library")
+        try FileManager.default.createDirectory(at: keep, withIntermediateDirectories: true)
+        _ = try write(4096, name: "kept.bin", in: keep)
+        // A loose file beside the folders takes the shallow walk's leaf branch
+        _ = try write(4096, name: "loose.bin", in: dir)
+
+        let node = await SpaceLensScanner.walkSystemShallow(rootPath: dir.path, maxDepth: 1)
+
+        #expect(!node.children.contains { $0.name == "Volumes" })
+        #expect(node.children.contains { $0.name == "Library" })
+        let loose = try #require(node.children.first { $0.name == "loose.bin" })
+        #expect(loose.size > 0)
+        #expect(loose.children.isEmpty)
+        // The pruned 64 KiB folder must not reach the total: the root equals the
+        // kept folder plus the loose file, with nothing left over for Volumes
+        let library = try #require(node.children.first { $0.name == "Library" })
+        #expect(node.size == library.size + loose.size)
+        #expect(node.size > 0)
+    }
+
+    // rescanSubtree backs lazy drill-down and admin rescans: a missing path must
+    // read as gone (nil), a file must come back as a leaf, and a folder must
+    // agree with the same walk the main scan would have run.
+    @Test func rescanSubtreeMatchesWalkForDirectoryAndLeafForFile() async throws {
+        let dir = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let sub = dir.appendingPathComponent("sub")
+        try FileManager.default.createDirectory(at: sub, withIntermediateDirectories: true)
+        let file = try write(4096, name: "inside.bin", in: sub)
+
+        let scanner = SpaceLensScanner()
+
+        let missing = await scanner.rescanSubtree(at: dir.appendingPathComponent("gone"))
+        #expect(missing == nil)
+
+        let leaf = try #require(await scanner.rescanSubtree(at: file))
+        #expect(leaf.children.isEmpty)
+        #expect(leaf.size > 0)
+
+        let rescanned = try #require(await scanner.rescanSubtree(at: sub, maxDepth: 1))
+        let walked = await SpaceLensScanner.walkDirectory(url: sub, skipFirmlinks: false, maxDepth: 1)
+        #expect(rescanned.size == walked.size)
+        #expect(rescanned.children.count == walked.children.count)
+    }
 }
+
+// The publish callback runs inside the scanner's own task, so "have I already
+// cancelled" lives in an actor instead of a captured Bool that would race it.
+actor CancelOnce {
+    private var didClaim = false
+    var claimed: Bool { didClaim }
+
+    func claim() -> Bool {
+        guard !didClaim else { return false }
+        didClaim = true
+        return true
+    }
+}
+
 // Tooltip second line lives on the model so both charts and the harness share
 // one implementation. Nodes are constructed directly: these paths depend only
 // on stored state, not on the filesystem.
@@ -187,3 +374,4 @@ struct SpaceLensHardlinkDedupTests {
         #expect(formatBytes(5_000_000_000) == formatter.string(fromByteCount: 5_000_000_000))
     }
 }
+

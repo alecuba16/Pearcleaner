@@ -139,11 +139,12 @@ actor SpaceLensScanner {
                     }
                 }
                 for await node in group {
+                    // Cancel drains nothing further: cancelAll() and break end the
+                    // loop here, so a half-walked folder never reaches the tree
                     if isCancelled(gen) || Task.isCancelled {
                         group.cancelAll()
                         break
                     }
-                    if node.accessError == "cancelled" { continue }
                     root.children.append(node)
                     root.size += node.size
                     // Same cadence rule as walkDirectory: at most one
@@ -527,18 +528,20 @@ actor SpaceLensScanner {
     }
 
     // /System holds the Data volume mount tree under Volumes; skipping it by name keeps
-    // the walk on the sealed system volume only.
-    nonisolated static func walkSystemShallow(maxDepth: Int = 1) async -> SpaceLensNode {
+    // the walk on the sealed system volume only. rootPath is a parameter rather than a
+    // constant so the coverage harness can exercise the shallow walk on a fixture.
+    nonisolated static func walkSystemShallow(rootPath: String = "/System",
+                                              maxDepth: Int = 1) async -> SpaceLensNode {
         let fm = FileManager.default
-        var node = SpaceLensNode(url: URL(fileURLWithPath: "/System"), isProtected: true)
-        guard let children = try? fm.contentsOfDirectory(atPath: "/System") else { return node }
+        var node = SpaceLensNode(url: URL(fileURLWithPath: rootPath), isProtected: true)
+        guard let children = try? fm.contentsOfDirectory(atPath: rootPath) else { return node }
         // One set across the whole /System walk, same scan-scope dedup contract
         let seenFileIDs = SeenFileIDs()
 
         for childName in children.sorted() {
             if Task.isCancelled { break }
             if childName == "Volumes" { continue }
-            let childURL = URL(fileURLWithPath: "/System/\(childName)")
+            let childURL = URL(fileURLWithPath: rootPath + "/" + childName)
             if isDirectory(url: childURL, fm: fm) {
                 let childNode = await walkDirectory(url: childURL, skipFirmlinks: true, maxDepth: maxDepth,
                                                     seenFileIDs: seenFileIDs)
