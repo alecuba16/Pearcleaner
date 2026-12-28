@@ -16,6 +16,11 @@ final class GitCleanupViewMockService: GitCleanupServicing, @unchecked Sendable 
     private var scans: [(folder: URL, depth: Int)] = []
     private let fixtureWorktrees: [WorktreeEntry]
     private let fixtureBranches: [BranchEntry]
+    private var fetched: [String] = []
+    private var pulled: [String] = []
+
+    var fetchedRepoIDs: [String] { withLock { fetched } }
+    var pulledRepoIDs: [String] { withLock { pulled } }
 
     init(worktrees: [WorktreeEntry] = [], branches: [BranchEntry] = []) {
         fixtureWorktrees = worktrees
@@ -52,6 +57,12 @@ final class GitCleanupViewMockService: GitCleanupServicing, @unchecked Sendable 
     func pruneWorktrees(repo: GitRepoInfo) async throws {}
     func switchMainCheckout(_ entry: WorktreeEntry) async throws {}
     func removeRepository(_ repo: GitRepoInfo, worktrees: [WorktreeEntry]) async throws {}
+    func fetch(repo: GitRepoInfo) async throws {
+        withLock { fetched.append(repo.id) }
+    }
+    func pull(repo: GitRepoInfo) async throws {
+        withLock { pulled.append(repo.id) }
+    }
 }
 
 @MainActor
@@ -185,5 +196,41 @@ final class GitCleanupViewInteractionTests: XCTestCase {
         XCTAssertTrue(try harness.elementExists(containing: "Remove 1 Worktrees…"))
         XCTAssertTrue(try harness.press(containing: "Deselect all worktrees in this repo"))
         XCTAssertTrue(try harness.elementExists(containing: "Select all worktrees in this repo"))
+    }
+
+    private func hostSingleRepo(_ name: String) -> (GitCleanupEngine, GitCleanupViewMockService, String) {
+        let folder = FileManager.default.temporaryDirectory
+            .appendingPathComponent("gitcleanup-\(name)-\(UUID().uuidString)", isDirectory: true)
+        let repoID = folder.path
+        let worktrees = [makeWorktree(repoID: repoID, name: "main", branch: "main", isMain: true)]
+        let branches = [makeBranch(repoID: repoID, name: "main", isDefault: true, merged: true)]
+        let mock = GitCleanupViewMockService(worktrees: worktrees, branches: branches)
+        let engine = GitCleanupEngine(service: mock)
+        hostCleanupView(engine: engine, folder: folder)
+        return (engine, mock, repoID)
+    }
+
+    func testFetchAllAndPullAllButtonsRunEveryScannedRepo() throws {
+        let (_, mock, repoID) = hostSingleRepo("fetch-all")
+
+        XCTAssertTrue(try harness.press(containing: "Fetch All"))
+        harness.spinLoop(0.6)
+        XCTAssertEqual(mock.fetchedRepoIDs, [repoID])
+
+        XCTAssertTrue(try harness.press(containing: "Pull All"))
+        harness.spinLoop(0.6)
+        XCTAssertEqual(mock.pulledRepoIDs, [repoID])
+    }
+
+    func testRepoHeaderFetchAndPullButtonsActOnThatRepo() throws {
+        let (_, mock, repoID) = hostSingleRepo("repo-buttons")
+
+        XCTAssertTrue(try harness.press(containing: "Fetch this repository"))
+        harness.spinLoop(0.6)
+        XCTAssertEqual(mock.fetchedRepoIDs, [repoID])
+
+        XCTAssertTrue(try harness.press(containing: "Pull this repository"))
+        harness.spinLoop(0.6)
+        XCTAssertEqual(mock.pulledRepoIDs, [repoID])
     }
 }

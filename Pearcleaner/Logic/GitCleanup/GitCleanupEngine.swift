@@ -305,6 +305,74 @@ final class GitCleanupEngine: ObservableObject {
         await reload(repos: [repo.id])
     }
 
+    // Per repo and all repos share one code path: callers pass the repo they
+    // want or the whole list. One git process per repo, repos in parallel.
+    func fetchRepos(_ repos: [GitRepoInfo]) async {
+        guard !isOperating, !repos.isEmpty else { return }
+        isOperating = true
+        defer {
+            isOperating = false
+            operationProgress = nil
+        }
+        var affected: Set<String> = []
+        var done = 0
+        operationProgress = String(localized: "Fetching repository 0 of \(String(repos.count))…")
+        await withTaskGroup(of: (String, String?, String?).self) { group in
+            for repo in repos {
+                group.addTask { [service] in
+                    do {
+                        try await service.fetch(repo: repo)
+                        return (repo.id, nil, repo.id)
+                    } catch {
+                        return (repo.id, error.localizedDescription, nil)
+                    }
+                }
+            }
+            for await (repoID, message, affectedID) in group {
+                rowErrors[repoID] = message
+                if let affectedID {
+                    affected.insert(affectedID)
+                }
+                done += 1
+                operationProgress = String(localized: "Fetching repository \(String(done)) of \(String(repos.count))…")
+            }
+        }
+        await reload(repos: affected)
+    }
+
+    func pullRepos(_ repos: [GitRepoInfo]) async {
+        guard !isOperating, !repos.isEmpty else { return }
+        isOperating = true
+        defer {
+            isOperating = false
+            operationProgress = nil
+        }
+        var affected: Set<String> = []
+        var done = 0
+        operationProgress = String(localized: "Pulling repository 0 of \(String(repos.count))…")
+        await withTaskGroup(of: (String, String?, String?).self) { group in
+            for repo in repos {
+                group.addTask { [service] in
+                    do {
+                        try await service.pull(repo: repo)
+                        return (repo.id, nil, repo.id)
+                    } catch {
+                        return (repo.id, error.localizedDescription, nil)
+                    }
+                }
+            }
+            for await (repoID, message, affectedID) in group {
+                rowErrors[repoID] = message
+                if let affectedID {
+                    affected.insert(affectedID)
+                }
+                done += 1
+                operationProgress = String(localized: "Pulling repository \(String(done)) of \(String(repos.count))…")
+            }
+        }
+        await reload(repos: affected)
+    }
+
     private func reload(repos affected: Set<String>) async {
         guard !affected.isEmpty else { return }
         var wt = worktrees

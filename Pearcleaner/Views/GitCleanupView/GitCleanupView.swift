@@ -469,6 +469,24 @@ struct GitCleanupView: View {
                 .buttonStyle(.plain)
                 Spacer()
                 Button {
+                    Task { await engine.fetchRepos([repo]) }
+                } label: {
+                    Image(systemName: "arrow.down.circle")
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(String(localized: "Fetch this repository"))
+                .help(String(localized: "Fetch every remote of this repository and prune deleted remote branches"))
+                .disabled(engine.isOperating || engine.isScanning)
+                Button {
+                    Task { await engine.pullRepos([repo]) }
+                } label: {
+                    Image(systemName: "arrow.down.to.line")
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(String(localized: "Pull this repository"))
+                .help(String(localized: "Fast-forward the main checkout of this repository to its upstream"))
+                .disabled(engine.isOperating || engine.isScanning)
+                Button {
                     if allWorktreesSelected {
                         removableWorktrees.forEach { selectedWorktreeIDs.remove($0.id) }
                     } else {
@@ -502,6 +520,13 @@ struct GitCleanupView: View {
             .contextMenu { repoContextMenu(repo, mainWorktree: wts.first { $0.isMainWorktree }) }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
+            if let err = engine.rowErrors[repo.id] {
+                Text(err)
+                    .font(.caption2)
+                    .foregroundStyle(.red)
+                    .lineLimit(2)
+                    .padding(.horizontal, 12)
+            }
             if !collapsed {
                 Group {
                     ForEach(wtsWithPaired, id: \.wt.id) { pair in
@@ -571,6 +596,20 @@ struct GitCleanupView: View {
 
     private var actionBar: some View {
         HStack(spacing: 12) {
+            Button {
+                Task { await engine.fetchRepos(engine.repos) }
+            } label: {
+                Text(String(localized: "Fetch All"))
+            }
+            .buttonStyle(SimpleButtonStyle(icon: "arrow.down.circle", label: String(localized: "Fetch All"), help: String(localized: "Fetch every remote of every scanned repository and prune deleted remote branches")))
+            .disabled(engine.isOperating || engine.isScanning)
+            Button {
+                Task { await engine.pullRepos(engine.repos) }
+            } label: {
+                Text(String(localized: "Pull All"))
+            }
+            .buttonStyle(SimpleButtonStyle(icon: "arrow.down.to.line", label: String(localized: "Pull All"), help: String(localized: "Fast-forward the main checkout of every scanned repository to its upstream")))
+            .disabled(engine.isOperating || engine.isScanning)
             Spacer()
             Button {
                 showBranchConfirm = true
@@ -672,6 +711,18 @@ struct GitCleanupView: View {
 
     @ViewBuilder
     private func repoContextMenu(_ repo: GitRepoInfo, mainWorktree: WorktreeEntry?) -> some View {
+        Button {
+            Task { await engine.fetchRepos([repo]) }
+        } label: {
+            Label(String(localized: "Fetch"), systemImage: "arrow.down.circle")
+        }
+        .disabled(engine.isOperating || engine.isScanning)
+        Button {
+            Task { await engine.pullRepos([repo]) }
+        } label: {
+            Label(String(localized: "Pull"), systemImage: "arrow.down.to.line")
+        }
+        .disabled(engine.isOperating || engine.isScanning)
         Button {
             Task { await engine.refresh(repo: repo) }
         } label: {
