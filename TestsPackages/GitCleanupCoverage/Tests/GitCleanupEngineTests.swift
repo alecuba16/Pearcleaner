@@ -96,8 +96,19 @@ private final class MockService: GitCleanupServicing, @unchecked Sendable {
     private(set) var scansStarted = 0
     let scanGate = Gate()
     let worktreeGate = Gate()
+    let fetchGate = Gate()
     private let repo: GitRepoInfo
     private var throwFirstScan: Bool
+    private var fetched: [String] = []
+    private var pulled: [String] = []
+    private var failingFetchIDs: Set<String> = []
+    private var failingPullIDs: Set<String> = []
+
+    var fetchedRepoIDs: [String] { withLock { fetched } }
+    var pulledRepoIDs: [String] { withLock { pulled } }
+
+    func failFetch(for repoID: String) { withLock { failingFetchIDs.insert(repoID) } }
+    func failPull(for repoID: String) { withLock { failingPullIDs.insert(repoID) } }
 
     private func withLock<T>(_ body: () -> T) -> T {
         lock.lock()
@@ -135,6 +146,21 @@ private final class MockService: GitCleanupServicing, @unchecked Sendable {
     func pruneWorktrees(repo: GitRepoInfo) async throws {}
     func switchMainCheckout(_ entry: WorktreeEntry) async throws {}
     func removeRepository(_ repo: GitRepoInfo, worktrees: [WorktreeEntry]) async throws {}
+    func fetch(repo: GitRepoInfo) async throws {
+        let shouldFail = withLock {
+            fetched.append(repo.id)
+            return failingFetchIDs.contains(repo.id)
+        }
+        await fetchGate.waitIfArmed()
+        if shouldFail { throw GitCleanupError.gitFailed("no remote") }
+    }
+    func pull(repo: GitRepoInfo) async throws {
+        let shouldFail = withLock {
+            pulled.append(repo.id)
+            return failingPullIDs.contains(repo.id)
+        }
+        if shouldFail { throw GitCleanupError.gitFailed("diverged") }
+    }
 }
 
 @Suite(.serialized)
@@ -228,6 +254,93 @@ final class GitCleanupEngineTests {
         #expect(engine.lastScanError == nil)
         #expect(engine.lastScanFolder == folder)
         #expect(service.scansStarted == 2)
+    }
+
+    @Test func fetchReposRunsEachRepoAndClearsOperatingFlag() async {
+        let repo = makeRepo("zeta")
+        let service = MockService(repo: repo)
+        let engine = GitCleanupEngine(service: service)
+        await engine.scan(folder: folder, depth: 1)
+
+        await engine.fetchRepos([repo])
+
+        #expect(service.fetchedRepoIDs == [repo.id])
+        #expect(!engine.isOperating)
+        #expect(engine.operationProgress == nil)
+        // the reload after fetch refreshes the repo rows
+        #expect(engine.worktrees[repo.id]?.count == 1)
+        #expect(engine.branches[repo.id]?.count == 1)
+    }
+
+    @Test func fetchReposRecordFailureAgainstOwningRepoOnly() async {
+        let repo = makeRepo("eta")
+        let service = MockService(repo: repo)
+        service.failFetch(for: repo.id)
+        let engine = GitCleanupEngine(service: service)
+        await engine.scan(folder: folder, depth: 1)
+
+        await engine.fetchRepos([repo])
+
+        #expect(engine.rowErrors[repo.id]?.contains("no remote") == true)
+        #expect(!engine.isOperating)
+    }
+
+    @Test func pullReposRunsEachRepoAndRecordsErrors() async {
+        let repo = makeRepo("theta")
+        let service = MockService(repo: repo)
+        service.failPull(for: repo.id)
+        let engine = GitCleanupEngine(service: service)
+        await engine.scan(folder: folder, depth: 1)
+
+        await engine.pullRepos([repo])
+
+        #expect(service.pulledRepoIDs == [repo.id])
+        #expect(engine.rowErrors[repo.id]?.contains("diverged") == true)
+        #expect(!engine.isOperating)
+        #expect(engine.operationProgress == nil)
+    }
+
+    @Test func fetchReposIgnoresEmptyRepoList() async {
+        let service = MockService(repo: makeRepo("iota"))
+        let engine = GitCleanupEngine(service: service)
+
+        await engine.fetchRepos([])
+
+        #expect(service.fetchedRepoIDs.isEmpty)
+        #expect(!engine.isOperating)
+        #expect(engine.operationProgress == nil)
+    }
+
+    @Test func fetchReposIsRejectedWhileAnotherOperationRuns() async {
+        let repo = makeRepo("kappa")
+        let service = MockService(repo: repo)
+        let engine = GitCleanupEngine(service: service)
+        await engine.scan(folder: folder, depth: 1)
+
+        // the first fetch parks inside the service, so the engine is provably
+        // mid-operation when the second call arrives and must bounce off the
+        // isOperating guard instead of starting a parallel reload
+        service.fetchGate.arm()
+        let first = Task { await engine.fetchRepos([repo]) }
+        await waitUntil { service.fetchGate.isParked }
+        #expect(engine.isOperating)
+
+        await engine.fetchRepos([repo])
+        service.fetchGate.release()
+        await first.value
+
+        #expect(service.fetchedRepoIDs.count == 1)
+        #expect(!engine.isOperating)
+    }
+
+    @Test func pullReposIgnoresEmptyRepoList() async {
+        let service = MockService(repo: makeRepo("lambda"))
+        let engine = GitCleanupEngine(service: service)
+
+        await engine.pullRepos([])
+
+        #expect(service.pulledRepoIDs.isEmpty)
+        #expect(engine.rowErrors.isEmpty)
     }
 
     @Test func cancelledScanThrowingDoesNotTouchReplacementState() async {

@@ -43,6 +43,8 @@ protocol GitCleanupServicing {
     func pruneWorktrees(repo: GitRepoInfo) async throws
     func switchMainCheckout(_ entry: WorktreeEntry) async throws
     func removeRepository(_ repo: GitRepoInfo, worktrees: [WorktreeEntry]) async throws
+    func fetch(repo: GitRepoInfo) async throws
+    func pull(repo: GitRepoInfo) async throws
 }
 
 final class GitCleanupService: GitCleanupServicing {
@@ -549,6 +551,19 @@ final class GitCleanupService: GitCleanupServicing {
                 throw GitCleanupError.gitFailed(String(localized: "Moving \(String(url.lastPathComponent)) to the Trash failed: \(String(error.localizedDescription))"))
             }
         }
+    }
+
+    // --all plus --prune: every remote is contacted and refs whose remote
+    // branch was deleted disappear, so the branch list matches the remote
+    func fetch(repo: GitRepoInfo) async throws {
+        _ = try await runGit(["fetch", "--all", "--prune"], cwd: URL(fileURLWithPath: repo.path))
+    }
+
+    // Fast-forward only: a pull that would need a merge or a rebase stops
+    // with git's own message instead of writing a merge commit behind the
+    // user's back. Runs in the repo root, the main checkout.
+    func pull(repo: GitRepoInfo) async throws {
+        _ = try await runGit(["pull", "--ff-only"], cwd: URL(fileURLWithPath: repo.path))
     }
 
     private func defaultBranchName(repoID: String) async -> String? {

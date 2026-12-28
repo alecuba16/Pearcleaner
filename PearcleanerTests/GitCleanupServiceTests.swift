@@ -996,6 +996,89 @@ final class GitCleanupServiceTests {
         }
     }
 
+    // MARK: - fetch / pull
+
+    // A local bare repo plus a second clone, so fetch and pull have real
+    // remotes and real upstream refs to move, no network involved
+    private func makeRemoteFixture(name: String) throws -> (origin: URL, repo: URL, other: URL) {
+        let origin = tempDir.appendingPathComponent("\(name)-origin.git")
+        try FileManager.default.createDirectory(at: origin, withIntermediateDirectories: true)
+        try runGit(["init", "--bare", "-b", "main"], cwd: origin)
+        let repo = try makeFixtureRepo(name: "\(name)-work")
+        try runGit(["remote", "add", "origin", origin.path], cwd: repo)
+        try runGit(["push", "-u", "origin", "main"], cwd: repo)
+        let other = tempDir.appendingPathComponent("\(name)-other")
+        try runGit(["clone", origin.path, other.path], cwd: tempDir)
+        try runGit(["config", "user.email", "test@test.test"], cwd: other)
+        try runGit(["config", "user.name", "Test"], cwd: other)
+        return (origin, repo, other)
+    }
+
+    @Test func fetchSeesNewUpstreamCommits() async throws {
+        let (_, repo, other) = try makeRemoteFixture(name: "fetch-new")
+        try other.appendingPathComponent("new.txt").writeToURLHelper("new\n")
+        try runGit(["add", "."], cwd: other)
+        try runGit(["commit", "-m", "upstream work"], cwd: other)
+        try runGit(["push"], cwd: other)
+
+        try await service.fetch(repo: repoInfo(repo))
+
+        let out = try runGit(["rev-list", "--count", "main..origin/main"], cwd: repo)
+        #expect(out.trimmingCharacters(in: .whitespacesAndNewlines) == "1")
+    }
+
+    @Test func fetchPrunesDeletedRemoteBranch() async throws {
+        let (_, repo, other) = try makeRemoteFixture(name: "fetch-prune")
+        try runGit(["push", "origin", "HEAD:refs/heads/gone"], cwd: other)
+        try await service.fetch(repo: repoInfo(repo))
+        #expect((try runGit(["branch", "-r"], cwd: repo)).contains("origin/gone"))
+        try runGit(["push", "origin", "--delete", "gone"], cwd: other)
+
+        try await service.fetch(repo: repoInfo(repo))
+
+        #expect(!(try runGit(["branch", "-r"], cwd: repo)).contains("origin/gone"))
+    }
+
+    @Test func pullFastForwardsMainCheckout() async throws {
+        let (_, repo, other) = try makeRemoteFixture(name: "pull-ff")
+        try other.appendingPathComponent("away.txt").writeToURLHelper("away\n")
+        try runGit(["add", "."], cwd: other)
+        try runGit(["commit", "-m", "ahead on remote"], cwd: other)
+        try runGit(["push"], cwd: other)
+        let before = try runGit(["rev-parse", "HEAD"], cwd: repo).trimmingCharacters(in: .whitespacesAndNewlines)
+
+        try await service.pull(repo: repoInfo(repo))
+
+        let after = try runGit(["rev-parse", "HEAD"], cwd: repo).trimmingCharacters(in: .whitespacesAndNewlines)
+        #expect(before != after)
+        #expect(FileManager.default.fileExists(atPath: repo.appendingPathComponent("away.txt").path))
+    }
+
+    @Test func pullRefusesDivergedHistoryWithoutMerging() async throws {
+        let (_, repo, other) = try makeRemoteFixture(name: "pull-diverge")
+        try other.appendingPathComponent("remote.txt").writeToURLHelper("remote\n")
+        try runGit(["add", "."], cwd: other)
+        try runGit(["commit", "-m", "remote work"], cwd: other)
+        try runGit(["push"], cwd: other)
+        try repo.appendingPathComponent("local.txt").writeToURLHelper("local\n")
+        try runGit(["add", "."], cwd: repo)
+        try runGit(["commit", "-m", "local work"], cwd: repo)
+        let localHead = try runGit(["rev-parse", "HEAD"], cwd: repo).trimmingCharacters(in: .whitespacesAndNewlines)
+
+        await #expect(throws: Error.self) {
+            try await service.pull(repo: repoInfo(repo))
+        }
+
+        #expect(try runGit(["rev-parse", "HEAD"], cwd: repo).trimmingCharacters(in: .whitespacesAndNewlines) == localHead)
+    }
+
+    @Test func pullWithoutUpstreamThrows() async throws {
+        let repo = try makeFixtureRepo(name: "pull-no-remote")
+        await #expect(throws: Error.self) {
+            try await service.pull(repo: repoInfo(repo))
+        }
+    }
+
     private func cleanup() {
         try? FileManager.default.removeItem(at: tempDir)
     }
