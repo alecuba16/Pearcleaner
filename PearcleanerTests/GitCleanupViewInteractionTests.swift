@@ -74,6 +74,7 @@ final class GitCleanupViewInteractionTests: XCTestCase {
         harness.tearDown()
         UserDefaults.standard.removeObject(forKey: "settings.gitCleanup.lastFolder")
         UserDefaults.standard.removeObject(forKey: "settings.gitCleanup.depth")
+        UserDefaults.standard.removeObject(forKey: "settings.gitCleanup.hideSingleBranchRepos")
         super.tearDown()
     }
 
@@ -232,5 +233,32 @@ final class GitCleanupViewInteractionTests: XCTestCase {
         XCTAssertTrue(try harness.press(containing: "Pull this repository"))
         harness.spinLoop(0.6)
         XCTAssertEqual(mock.pulledRepoIDs, [repoID])
+    }
+
+    // The toggle lives in the filter menu, which the hosted window cannot
+    // open without the opt-in frontmost menu path. The seeding proves the
+    // rendering half: with the option on, a repo that has only its default
+    // branch drops out of the list and the empty-filter note shows instead.
+    func testHideSingleBranchRepoOptionRemovesRepoFromList() throws {
+        UserDefaults.standard.set(true, forKey: "settings.gitCleanup.hideSingleBranchRepos")
+        let folder = FileManager.default.temporaryDirectory
+            .appendingPathComponent("gitcleanup-hide-\(UUID().uuidString)", isDirectory: true)
+        let repoID = folder.path
+        let worktrees = [makeWorktree(repoID: repoID, name: "main", branch: "main", isMain: true)]
+        let branches = [makeBranch(repoID: repoID, name: "main", isDefault: true, merged: true)]
+        let mock = GitCleanupViewMockService(worktrees: worktrees, branches: branches)
+        let engine = GitCleanupEngine(service: mock)
+        hostCleanupView(engine: engine, folder: folder)
+
+        XCTAssertTrue(try harness.elementExists(containing: "No repositories match the current filter."))
+        XCTAssertFalse(try harness.elementExists(containing: repoID))
+    }
+
+    func testHiddenOptionOffKeepsSingleBranchRepoVisible() throws {
+        UserDefaults.standard.set(false, forKey: "settings.gitCleanup.hideSingleBranchRepos")
+        let (_, _, repoID) = hostSingleRepo("keep-visible")
+
+        XCTAssertFalse(try harness.elementExists(containing: "No repositories match the current filter."))
+        XCTAssertTrue(try harness.elementExists(containing: repoID))
     }
 }

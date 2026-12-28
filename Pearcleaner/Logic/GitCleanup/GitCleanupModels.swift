@@ -229,3 +229,16 @@ enum BranchFilter: String, CaseIterable, Identifiable, Hashable {
         }
     }
 }
+
+// Repo level visibility rule behind the "hide repos with only the main
+// branch" option. A repo with just its default branch and no linked
+// worktrees has nothing to clean, so the list can drop it. A stale worktree
+// entry still counts as something to do (it is a prune target), and an empty
+// branch list is not hidden: it means the rows are still loading, not that
+// the repo is clean.
+enum RepoVisibility {
+    static func hidesRepoWithOnlyDefaultBranch(branches: [BranchEntry], worktrees: [WorktreeEntry]) -> Bool {
+        guard branches.count == 1, branches[0].isDefault else { return false }
+        return !worktrees.contains { $0.isRemovable || $0.isStale }
+    }
+}
