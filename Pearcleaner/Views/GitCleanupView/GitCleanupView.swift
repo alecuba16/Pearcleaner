@@ -151,22 +151,6 @@ struct GitCleanupView: View {
                     }
                     .buttonStyle(SimpleButtonStyle(icon: "arrow.clockwise", label: String(localized: "Rescan"), help: String(localized: "Rescan the folder")))
                 }
-                if !engine.repos.isEmpty {
-                    Button {
-                        Task { await engine.fetchRepos(engine.repos) }
-                    } label: {
-                        Text(String(localized: "Fetch All"))
-                    }
-                    .buttonStyle(SimpleButtonStyle(icon: "arrow.down.circle", label: String(localized: "Fetch All"), help: String(localized: "Fetch every remote of every scanned repository and prune deleted remote branches")))
-                    .disabled(engine.isOperating || engine.isScanning)
-                    Button {
-                        Task { await engine.pullRepos(engine.repos) }
-                    } label: {
-                        Text(String(localized: "Pull All"))
-                    }
-                    .buttonStyle(SimpleButtonStyle(icon: "arrow.down.to.line", label: String(localized: "Pull All"), help: String(localized: "Fast-forward the main checkout of every scanned repository to its upstream")))
-                    .disabled(engine.isOperating || engine.isScanning)
-                }
             }
         }
     }
@@ -612,6 +596,20 @@ struct GitCleanupView: View {
 
     private var actionBar: some View {
         HStack(spacing: 12) {
+            Button {
+                Task { await engine.fetchRepos(engine.repos) }
+            } label: {
+                Text(String(localized: "Fetch All"))
+            }
+            .buttonStyle(SimpleButtonStyle(icon: "arrow.down.circle", label: String(localized: "Fetch All"), help: String(localized: "Fetch every remote of every scanned repository and prune deleted remote branches")))
+            .disabled(engine.isOperating || engine.isScanning)
+            Button {
+                Task { await engine.pullRepos(engine.repos) }
+            } label: {
+                Text(String(localized: "Pull All"))
+            }
+            .buttonStyle(SimpleButtonStyle(icon: "arrow.down.to.line", label: String(localized: "Pull All"), help: String(localized: "Fast-forward the main checkout of every scanned repository to its upstream")))
+            .disabled(engine.isOperating || engine.isScanning)
             Spacer()
             Button {
                 showBranchConfirm = true
