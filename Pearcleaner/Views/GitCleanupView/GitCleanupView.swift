@@ -13,6 +13,9 @@ struct GitCleanupView: View {
     @Environment(\.colorScheme) private var colorScheme
     @AppStorage("settings.gitCleanup.lastFolder") private var lastFolder: String = ""
     @AppStorage("settings.gitCleanup.depth") private var depth: Int = 3
+    // persisted: a repo list shrunk by this option should stay shrunk after
+    // a restart, it is a view preference like depth
+    @AppStorage("settings.gitCleanup.hideSingleBranchRepos") private var hideSingleBranchRepos: Bool = false
 
     @State private var selectedWorktreeIDs: Set<String> = []
     @State private var selectedBranchIDs: Set<String> = []
@@ -221,12 +224,22 @@ struct GitCleanupView: View {
                     }
                 }
             }
+            Divider()
+            Button {
+                hideSingleBranchRepos.toggle()
+            } label: {
+                if hideSingleBranchRepos {
+                    Label(String(localized: "Hide repos with only the main branch"), systemImage: "checkmark")
+                } else {
+                    Text(String(localized: "Hide repos with only the main branch"))
+                }
+            }
         } label: {
             Label(String(localized: "Filter"), systemImage: "line.3.horizontal.decrease.circle")
         }
         .fixedSize()
         .disabled(engine.repos.isEmpty)
-        .help(String(localized: "Show only branches matching the chosen state"))
+        .help(String(localized: "Show only branches matching the chosen state, and optionally hide repos that have nothing but their default branch"))
     }
 
     private var sortMenu: some View {
@@ -384,8 +397,13 @@ struct GitCleanupView: View {
                     .padding()
                 }
                 let wtByRepo = Dictionary(engine.repos.map { ($0.id, engine.worktrees(for: $0)) }, uniquingKeysWith: { a, _ in a })
+                let brByRepo = Dictionary(engine.repos.map { ($0.id, engine.branches(for: $0)) }, uniquingKeysWith: { a, _ in a })
                 let visibleRepos = branchSort.sortedRepos(
-                    engine.repos.filter { branchFilter.matchesRepo($0, mainWorktree: wtByRepo[$0.id]?.first { $0.isMainWorktree }) },
+                    engine.repos.filter { repo in
+                        guard branchFilter.matchesRepo(repo, mainWorktree: wtByRepo[repo.id]?.first { $0.isMainWorktree }) else { return false }
+                        guard hideSingleBranchRepos else { return true }
+                        return !RepoVisibility.hidesRepoWithOnlyDefaultBranch(branches: brByRepo[repo.id] ?? [], worktrees: wtByRepo[repo.id] ?? [])
+                    },
                     worktrees: wtByRepo,
                     direction: sortDirection
                 )

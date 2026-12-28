@@ -865,6 +865,73 @@ final class GitCleanupServiceTests {
         }
     }
 
+    // MARK: - RepoVisibility (hide repos with only the default branch)
+
+    private func branch(_ name: String, isDefault: Bool = false) -> BranchEntry {
+        BranchEntry(
+            id: "r/\(name)", repoID: "r", name: name, isDefault: isDefault,
+            isMergedIntoDefault: true, aheadOfDefault: 0, behindDefault: 0,
+            checkedOutInWorktree: false, mergedViaSquash: false, lastCommitDate: nil,
+            lastCommitAuthor: nil, lastCommitSubject: nil, creationDate: nil,
+            committer: nil, committerEmail: nil, commitCount: 1
+        )
+    }
+
+    private func worktree(_ branch: String?, main: Bool = false) -> WorktreeEntry {
+        WorktreeEntry(
+            id: "/repo/\(branch ?? "detached")", repoID: "/repo", path: "/repo/\(branch ?? "detached")",
+            branch: branch, detachedSHA: nil, isMainWorktree: main, isStale: false,
+            dirtyFileCount: 0, sizeBytes: 0, lastCommitDate: nil, lastCommitAuthor: nil,
+            lastCommitSubject: nil, lastCommitCommitter: nil, lastCommitEmail: nil,
+            commitCount: 1, createdAt: nil
+        )
+    }
+
+    @Test func repoWithOnlyDefaultBranchIsHidden() {
+        #expect(RepoVisibility.hidesRepoWithOnlyDefaultBranch(
+            branches: [branch("main", isDefault: true)],
+            worktrees: [worktree("main", main: true)]
+        ))
+    }
+
+    @Test func repoWithExtraBranchIsShown() {
+        #expect(!RepoVisibility.hidesRepoWithOnlyDefaultBranch(
+            branches: [branch("main", isDefault: true), branch("feature/x")],
+            worktrees: [worktree("main", main: true)]
+        ))
+    }
+
+    @Test func repoWithLinkedWorktreeIsShown() {
+        #expect(!RepoVisibility.hidesRepoWithOnlyDefaultBranch(
+            branches: [branch("main", isDefault: true)],
+            worktrees: [worktree("main", main: true), worktree("topic")]
+        ))
+    }
+
+    @Test func repoWithStaleWorktreeIsShown() {
+        let stale = WorktreeEntry(
+            id: "/repo/gone", repoID: "/repo", path: "/repo/gone", branch: nil,
+            detachedSHA: nil, isMainWorktree: false, isStale: true, dirtyFileCount: 0,
+            sizeBytes: 0, lastCommitDate: nil, lastCommitAuthor: nil, lastCommitSubject: nil,
+            lastCommitCommitter: nil, lastCommitEmail: nil, commitCount: 0, createdAt: nil
+        )
+        #expect(!RepoVisibility.hidesRepoWithOnlyDefaultBranch(
+            branches: [branch("main", isDefault: true)],
+            worktrees: [worktree("main", main: true), stale]
+        ))
+    }
+
+    @Test func repoWithNoBranchesLoadedIsShown() {
+        #expect(!RepoVisibility.hidesRepoWithOnlyDefaultBranch(branches: [], worktrees: [worktree("main", main: true)]))
+    }
+
+    @Test func repoWithoutDefaultBranchIsShown() {
+        #expect(!RepoVisibility.hidesRepoWithOnlyDefaultBranch(
+            branches: [branch("topic")],
+            worktrees: [worktree("topic", main: true)]
+        ))
+    }
+
     // MARK: - BranchSort.sortedRepos
 
     @Test func sortedReposByName() {
